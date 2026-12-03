@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>確認用｜高井病院 薬剤師採用サイト</title>
+  <meta name="robots" content="noindex">
+  <!--
+    確認用のページです（WordPress には上げません）。
+    ../wordpress/ の HTML・CSS・JavaScript を読み込んで、見た目を確かめます。
+
+    見かた：このリポジトリのフォルダで次を実行し、ブラウザで開きます。
+      python3 -m http.server 8000
+      → http://localhost:8000/preview/
+    （ファイルをダブルクリックで開くと、ブラウザの制限で HTML を読み込めません）
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../wordpress/tkyakuzai.css">
+  <style>
+    body { margin: 0; }
+    .preview-error { max-width: 640px; margin: 40px auto; padding: 0 20px; font-family: sans-serif; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <!-- WordPress（Lightning）の本文エリアのつもりの枠 -->
+  <div class="site-body"><div class="main-section"><div class="entry-body" id="preview-page"></div></div></div>
+
+  <script>
+    fetch('../wordpress/page-pharmacist.html')
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (html) {
+        document.getElementById('preview-page').innerHTML = html;
+        var s = document.createElement('script');
+        s.src = '../wordpress/tkyakuzai.js';
+        document.body.appendChild(s);
+      })
+      .catch(function () {
+        document.getElementById('preview-page').innerHTML =
+          '<div class="preview-error"><p>HTML を読み込めませんでした。</p>' +
+          '<p>このフォルダで <code>python3 -m http.server 8000</code> を実行し、' +
+          '<code>http://localhost:8000/preview/</code> を開いてください。</p></div>';
+      });
+  </script>
+</body>
+</html>

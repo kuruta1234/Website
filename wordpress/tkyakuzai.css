@@ -1,0 +1,607 @@
+@charset "UTF-8";
+/* =========================================================
+   高井病院 薬剤師採用サイト（固定ページ：pharmacist）
+   ・すべてのセレクタは .tkyakuzai-site から始まる
+   ・例外は Lightning の部品を消す指定だけ（body:has(.tkyakuzai-site)）
+   ・看護師サイトには一切影響しない
+   ・モバイルファースト：375px → 768 / 1024 / 1280
+   ========================================================= */
+
+
+/* =========================================================
+   A. Lightning の部品を消す（薬剤師ページだけ）
+   ========================================================= */
+body:has(.tkyakuzai-site) .site-header,
+body:has(.tkyakuzai-site) #site-header,
+body:has(.tkyakuzai-site) .vk-mobile-nav-menu-btn,
+body:has(.tkyakuzai-site) .vk-mobile-nav,
+body:has(.tkyakuzai-site) .page-header,
+body:has(.tkyakuzai-site) .breadcrumb,
+body:has(.tkyakuzai-site) #breadcrumb,
+body:has(.tkyakuzai-site) .entry-header,
+body:has(.tkyakuzai-site) .sub-section,
+body:has(.tkyakuzai-site) .site-footer,
+body:has(.tkyakuzai-site) #site-footer,
+body:has(.tkyakuzai-site) .page_top_btn {
+  display: none !important;
+}
+
+/* 本文エリアの幅と余白の制限を外す（サイドバーを消した分を全幅に） */
+body:has(.tkyakuzai-site) .site-body,
+body:has(.tkyakuzai-site) .site-body-container,
+body:has(.tkyakuzai-site) .main-section,
+body:has(.tkyakuzai-site) .entry-body {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body:has(.tkyakuzai-site) .site-body > .container,
+body:has(.tkyakuzai-site) .site-body-container.container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+
+/* =========================================================
+   B. 変数（色・文字・余白）
+   ========================================================= */
+.tkyakuzai-site {
+  /* 色：ロゴの色が決まったら --tkyakuzai-c-brand を差し替える */
+  --tkyakuzai-c-brand: #1F4D45;        /* 深緑 */
+  --tkyakuzai-c-brand-deep: #163A34;
+  --tkyakuzai-c-base: #F6F3EC;         /* 生成り色 */
+  --tkyakuzai-c-paper: #FFFFFF;
+  --tkyakuzai-c-text: #222;            /* 墨色 */
+  --tkyakuzai-c-text-sub: #5C5A55;
+  --tkyakuzai-c-line: #D9D3C5;
+  --tkyakuzai-c-accent: #C8553D;       /* 朱色：線・大きな数字などの飾り用 */
+  --tkyakuzai-c-accent-text: #A8442F;  /* 朱色：小さな文字・ボタン用（コントラスト 4.5:1 以上） */
+  --tkyakuzai-c-todo: #FFE066;
+
+  /* 文字 */
+  --tkyakuzai-f-heading: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --tkyakuzai-f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --tkyakuzai-fs-xs: 0.8125rem;
+  --tkyakuzai-fs-s: 0.875rem;
+  --tkyakuzai-fs-base: 1rem;
+  --tkyakuzai-fs-m: 1.125rem;
+  --tkyakuzai-fs-l: 1.375rem;
+  --tkyakuzai-fs-xl: 1.875rem;
+  --tkyakuzai-fs-2xl: 2.5rem;
+  --tkyakuzai-fs-num: 3rem;
+  --tkyakuzai-lh: 1.8;
+  --tkyakuzai-measure: 38em;
+
+  /* 余白・形 */
+  --tkyakuzai-sp-1: 0.5rem;
+  --tkyakuzai-sp-2: 1rem;
+  --tkyakuzai-sp-3: 1.5rem;
+  --tkyakuzai-sp-4: 2rem;
+  --tkyakuzai-sp-5: 3rem;
+  --tkyakuzai-sp-6: 4rem;
+  --tkyakuzai-sp-section: 4rem;
+  --tkyakuzai-gutter: 20px;
+  --tkyakuzai-radius: 2px;
+  --tkyakuzai-header-h: 60px;
+  --tkyakuzai-bar-h: 64px;
+  /* WordPress の管理バーの高さ（ログイン中だけ WordPress が値を入れる） */
+  --tkyakuzai-adminbar: var(--wp-admin--admin-bar--height, 0px);
+}
+
+
+/* =========================================================
+   C. 外枠と、Lightning の見た目の打ち消し（.tkyakuzai-site の中だけ）
+   ========================================================= */
+.tkyakuzai-site {
+  font-family: var(--tkyakuzai-f-body);
+  font-size: var(--tkyakuzai-fs-base);
+  line-height: var(--tkyakuzai-lh);
+  color: var(--tkyakuzai-c-text);
+  background: var(--tkyakuzai-c-base);
+  padding-bottom: var(--tkyakuzai-bar-h);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+.tkyakuzai-site *,
+.tkyakuzai-site *::before,
+.tkyakuzai-site *::after { box-sizing: border-box; }
+
+/* 見出し：Lightning の線・背景・余白を消す */
+.tkyakuzai-site :is(h1, h2, h3, h4, h5) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--tkyakuzai-f-heading);
+  font-weight: 700;
+  line-height: 1.45;
+  color: inherit;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.tkyakuzai-site :is(h1, h2, h3, h4, h5)::before,
+.tkyakuzai-site :is(h1, h2, h3, h4, h5)::after {
+  content: none;
+  display: none;
+}
+.tkyakuzai-site :is(p, ul, ol, dl, dd, figure, table, blockquote) { margin: 0; padding: 0; }
+.tkyakuzai-site :is(ul, ol) { list-style: none; }
+.tkyakuzai-site li { margin: 0; padding: 0; }
+.tkyakuzai-site li::before { content: none; }
+.tkyakuzai-site img { max-width: 100%; height: auto; display: block; }
+.tkyakuzai-site a { color: var(--tkyakuzai-c-brand); text-underline-offset: 0.2em; }
+.tkyakuzai-site a:hover { color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site :focus-visible { outline: 3px solid var(--tkyakuzai-c-accent); outline-offset: 2px; }
+.tkyakuzai-site :is(table, th, td) { border: 0; background: none; }
+.tkyakuzai-site summary { cursor: pointer; }
+
+.tkyakuzai-site .tkyakuzai-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 1000;
+  background: var(--tkyakuzai-c-text); color: var(--tkyakuzai-c-paper); padding: 8px 16px;
+}
+.tkyakuzai-site .tkyakuzai-skip:focus { left: 0; }
+
+.tkyakuzai-site .tkyakuzai-inner { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--tkyakuzai-gutter); }
+.tkyakuzai-site .tkyakuzai-stack > * + * { margin-top: var(--tkyakuzai-sp-2); }
+.tkyakuzai-site .tkyakuzai-note { font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); }
+
+
+/* =========================================================
+   D. 共通部品
+   ========================================================= */
+
+/* 要確認（公開前に 0 件にする） */
+.tkyakuzai-site .tkyakuzai-todo {
+  background: var(--tkyakuzai-c-todo);
+  color: var(--tkyakuzai-c-text);
+  padding: 0 0.25em;
+  font-family: var(--tkyakuzai-f-body);
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 写真の仮枠 */
+.tkyakuzai-site .tkyakuzai-photo {
+  display: grid; place-items: center;
+  aspect-ratio: 4 / 3; max-width: 100%;
+  background: #E4E0D6;
+  border: 1px solid var(--tkyakuzai-c-line);
+  color: var(--tkyakuzai-c-text-sub);
+  font-size: var(--tkyakuzai-fs-s);
+  text-align: center;
+  padding: var(--tkyakuzai-sp-2);
+}
+.tkyakuzai-site .tkyakuzai-photo--tall { aspect-ratio: 4 / 5; }
+.tkyakuzai-site .tkyakuzai-photo--square { aspect-ratio: 1; }
+
+/* ボタン */
+.tkyakuzai-site .tkyakuzai-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 48px; padding: 0.75em 1.5em;
+  border: 1px solid transparent; border-radius: var(--tkyakuzai-radius);
+  font-family: var(--tkyakuzai-f-body); font-size: var(--tkyakuzai-fs-base); font-weight: 700;
+  line-height: 1.4; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.tkyakuzai-site .tkyakuzai-btn--primary { background: var(--tkyakuzai-c-accent-text); color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-btn--primary:hover { background: #8E3826; color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-btn--secondary { background: transparent; color: var(--tkyakuzai-c-brand); border-color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-btn--secondary:hover { background: var(--tkyakuzai-c-brand); color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-btn--light { background: var(--tkyakuzai-c-base); color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-btn--light:hover { background: var(--tkyakuzai-c-paper); color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-btn-row { display: flex; flex-wrap: wrap; gap: var(--tkyakuzai-sp-2); }
+.tkyakuzai-site .tkyakuzai-btn-row .tkyakuzai-btn { flex: 1 1 100%; }
+
+.tkyakuzai-site .tkyakuzai-icon {
+  width: 20px; height: 20px; flex-shrink: 0;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* 点の付いたリスト */
+.tkyakuzai-site .tkyakuzai-list li { position: relative; padding-left: 1.2em; }
+.tkyakuzai-site .tkyakuzai-list li + li { margin-top: 4px; }
+.tkyakuzai-site .tkyakuzai-list li::before {
+  content: ""; display: block; position: absolute; left: 0; top: 0.9em;
+  width: 0.6em; height: 1px; background: var(--tkyakuzai-c-accent);
+}
+
+/* 2カラム */
+.tkyakuzai-site .tkyakuzai-split { display: grid; gap: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site :is(.tkyakuzai-split, .tkyakuzai-mv__grid, .tkyakuzai-feature__main, .tkyakuzai-voice__item) > * { min-width: 0; }
+
+
+/* =========================================================
+   00 ヘッダー
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-header {
+  position: sticky; top: var(--tkyakuzai-adminbar); z-index: 100;
+  background: var(--tkyakuzai-c-base);
+  border-bottom: 1px solid var(--tkyakuzai-c-line);
+}
+.tkyakuzai-site .tkyakuzai-header__inner { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: var(--tkyakuzai-header-h); }
+.tkyakuzai-site .tkyakuzai-header__logo { display: flex; flex-direction: column; padding-block: 6px; line-height: 1.3; text-decoration: none; color: var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-header__logo-name { font-family: var(--tkyakuzai-f-heading); font-weight: 700; font-size: var(--tkyakuzai-fs-m); color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-header__logo-sub { font-size: var(--tkyakuzai-fs-xs); color: var(--tkyakuzai-c-text-sub); }
+
+.tkyakuzai-site .tkyakuzai-gnav { display: none; }
+
+/* スマホのメニュー：<details> なので JavaScript が無くても開閉できる */
+.tkyakuzai-site .tkyakuzai-menu > summary {
+  list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  min-width: 44px; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--tkyakuzai-c-brand);
+  color: var(--tkyakuzai-c-brand);
+  font-size: var(--tkyakuzai-fs-s); font-weight: 700;
+}
+.tkyakuzai-site .tkyakuzai-menu > summary::-webkit-details-marker { display: none; }
+.tkyakuzai-site .tkyakuzai-menu__bars { position: relative; width: 18px; height: 12px; }
+.tkyakuzai-site .tkyakuzai-menu__bars::before,
+.tkyakuzai-site .tkyakuzai-menu__bars::after,
+.tkyakuzai-site .tkyakuzai-menu__bars span {
+  content: ""; position: absolute; left: 0; width: 100%; height: 1.5px;
+  background: currentColor; transition: transform .2s, opacity .2s;
+}
+.tkyakuzai-site .tkyakuzai-menu__bars::before { top: 0; }
+.tkyakuzai-site .tkyakuzai-menu__bars span { top: 5px; }
+.tkyakuzai-site .tkyakuzai-menu__bars::after { bottom: 0; }
+.tkyakuzai-site .tkyakuzai-menu[open] .tkyakuzai-menu__bars::before { transform: translateY(5px) rotate(45deg); }
+.tkyakuzai-site .tkyakuzai-menu[open] .tkyakuzai-menu__bars span { opacity: 0; }
+.tkyakuzai-site .tkyakuzai-menu[open] .tkyakuzai-menu__bars::after { transform: translateY(-5.5px) rotate(-45deg); }
+.tkyakuzai-site .tkyakuzai-menu__panel {
+  position: absolute; left: calc(var(--tkyakuzai-gutter) * -1); right: calc(var(--tkyakuzai-gutter) * -1); top: 100%;
+  max-height: calc(100vh - var(--tkyakuzai-header-h) - var(--tkyakuzai-adminbar)); overflow-y: auto;
+  background: var(--tkyakuzai-c-base);
+  border-bottom: 1px solid var(--tkyakuzai-c-line);
+  padding: var(--tkyakuzai-sp-1) var(--tkyakuzai-gutter) var(--tkyakuzai-sp-4);
+  box-shadow: 0 12px 16px rgba(34, 34, 34, .08);
+}
+.tkyakuzai-site .tkyakuzai-menu__panel a:not(.tkyakuzai-btn) {
+  display: flex; align-items: center; min-height: 52px;
+  border-bottom: 1px solid var(--tkyakuzai-c-line);
+  font-family: var(--tkyakuzai-f-heading); font-weight: 700; font-size: var(--tkyakuzai-fs-m);
+  color: var(--tkyakuzai-c-text); text-decoration: none;
+}
+.tkyakuzai-site .tkyakuzai-menu__panel .tkyakuzai-btn { width: 100%; margin-top: var(--tkyakuzai-sp-3); }
+
+
+/* =========================================================
+   セクション共通
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-section { padding-block: var(--tkyakuzai-sp-section); scroll-margin-top: calc(var(--tkyakuzai-header-h) + var(--tkyakuzai-adminbar)); }
+.tkyakuzai-site .tkyakuzai-section--paper { background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-section--brand { background: var(--tkyakuzai-c-brand); color: var(--tkyakuzai-c-base); }
+.tkyakuzai-site .tkyakuzai-section--brand a:not(.tkyakuzai-btn) { color: var(--tkyakuzai-c-base); }
+
+.tkyakuzai-site .tkyakuzai-head { margin-bottom: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site .tkyakuzai-head__eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: var(--tkyakuzai-sp-1);
+  font-size: var(--tkyakuzai-fs-s); font-weight: 700; letter-spacing: .12em;
+  color: var(--tkyakuzai-c-accent-text);
+}
+.tkyakuzai-site .tkyakuzai-head__eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--tkyakuzai-c-accent); }
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-head__eyebrow { color: var(--tkyakuzai-c-base); }
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-head__eyebrow::before { background: var(--tkyakuzai-c-base); }
+.tkyakuzai-site .tkyakuzai-head__title { font-size: var(--tkyakuzai-fs-xl); }
+.tkyakuzai-site .tkyakuzai-head__lead { margin-top: var(--tkyakuzai-sp-2); max-width: var(--tkyakuzai-measure); }
+.tkyakuzai-site .tkyakuzai-subtitle { font-size: var(--tkyakuzai-fs-l); margin-bottom: var(--tkyakuzai-sp-2); }
+
+
+/* =========================================================
+   01 メインビジュアル
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-mv { padding-block: var(--tkyakuzai-sp-5) var(--tkyakuzai-sp-section); }
+.tkyakuzai-site .tkyakuzai-mv__grid { display: grid; gap: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site .tkyakuzai-mv__place { margin-bottom: var(--tkyakuzai-sp-2); font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); }
+.tkyakuzai-site .tkyakuzai-mv__title { font-size: var(--tkyakuzai-fs-2xl); font-weight: 700; line-height: 1.35; }
+.tkyakuzai-site .tkyakuzai-mv__title em { font-style: normal; color: var(--tkyakuzai-c-brand); border-bottom: 2px solid var(--tkyakuzai-c-accent); }
+.tkyakuzai-site .tkyakuzai-mv__lead { margin-top: var(--tkyakuzai-sp-3); max-width: var(--tkyakuzai-measure); }
+.tkyakuzai-site .tkyakuzai-mv .tkyakuzai-btn-row { margin-top: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site .tkyakuzai-mv__toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--tkyakuzai-sp-5); }
+.tkyakuzai-site .tkyakuzai-mv__toc a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--tkyakuzai-c-line); background: var(--tkyakuzai-c-paper);
+  font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text); text-decoration: none;
+}
+.tkyakuzai-site .tkyakuzai-mv__toc a:hover { border-color: var(--tkyakuzai-c-brand); color: var(--tkyakuzai-c-brand); }
+
+
+/* =========================================================
+   02 数字で見る薬剤部
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-numbers__list { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-numbers__item { padding: var(--tkyakuzai-sp-3) 0; border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-numbers__item:nth-child(odd) { padding-right: var(--tkyakuzai-sp-2); border-right: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-numbers__item:nth-child(even) { padding-left: var(--tkyakuzai-sp-2); }
+.tkyakuzai-site .tkyakuzai-numbers__label { font-size: var(--tkyakuzai-fs-s); font-weight: 700; color: var(--tkyakuzai-c-text-sub); }
+.tkyakuzai-site .tkyakuzai-numbers__value {
+  margin-block: 4px;
+  font-family: var(--tkyakuzai-f-heading); font-weight: 700;
+  font-size: var(--tkyakuzai-fs-num); line-height: 1.1;
+  color: var(--tkyakuzai-c-brand);
+  font-variant-numeric: tabular-nums;
+}
+.tkyakuzai-site .tkyakuzai-numbers__value small { margin-left: 2px; font-size: var(--tkyakuzai-fs-m); color: var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-numbers__desc { font-size: var(--tkyakuzai-fs-s); line-height: 1.6; color: var(--tkyakuzai-c-text-sub); }
+
+
+/* =========================================================
+   03 仕事内容
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-work__list { border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-job { border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-job > summary {
+  list-style: none;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--tkyakuzai-sp-2);
+  min-height: 64px; padding-block: var(--tkyakuzai-sp-2);
+}
+.tkyakuzai-site .tkyakuzai-job > summary::-webkit-details-marker { display: none; }
+.tkyakuzai-site .tkyakuzai-job > summary::after {
+  content: ""; width: 28px; height: 28px;
+  border: 1px solid var(--tkyakuzai-c-brand); border-radius: 50%;
+  background:
+    linear-gradient(var(--tkyakuzai-c-brand), var(--tkyakuzai-c-brand)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--tkyakuzai-c-brand), var(--tkyakuzai-c-brand)) center / 1.5px 12px no-repeat;
+}
+.tkyakuzai-site .tkyakuzai-job[open] > summary::after {
+  background: linear-gradient(var(--tkyakuzai-c-brand), var(--tkyakuzai-c-brand)) center / 12px 1.5px no-repeat;
+}
+.tkyakuzai-site .tkyakuzai-job__title { font-size: var(--tkyakuzai-fs-l); }
+.tkyakuzai-site .tkyakuzai-job__summary { display: block; margin-top: 2px; font-family: var(--tkyakuzai-f-body); font-size: var(--tkyakuzai-fs-s); font-weight: 400; color: var(--tkyakuzai-c-text-sub); }
+.tkyakuzai-site .tkyakuzai-job__body { display: grid; gap: var(--tkyakuzai-sp-3); padding-bottom: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site .tkyakuzai-job__subhead {
+  font-family: var(--tkyakuzai-f-body); font-size: var(--tkyakuzai-fs-s);
+  letter-spacing: .08em; color: var(--tkyakuzai-c-accent-text);
+  margin-bottom: 4px;
+}
+.tkyakuzai-site .tkyakuzai-job__body p,
+.tkyakuzai-site .tkyakuzai-job__body ul { max-width: var(--tkyakuzai-measure); }
+
+
+/* =========================================================
+   04 ここにしかない仕事
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-feature__main {
+  display: grid; gap: var(--tkyakuzai-sp-3);
+  margin-inline: calc(var(--tkyakuzai-gutter) * -1);
+  padding: var(--tkyakuzai-sp-4) var(--tkyakuzai-gutter);
+  background: var(--tkyakuzai-c-brand); color: var(--tkyakuzai-c-base);
+}
+.tkyakuzai-site .tkyakuzai-feature__tag { font-size: var(--tkyakuzai-fs-s); font-weight: 700; letter-spacing: .08em; }
+.tkyakuzai-site .tkyakuzai-feature__title { font-size: var(--tkyakuzai-fs-xl); }
+.tkyakuzai-site .tkyakuzai-feature__num { font-family: var(--tkyakuzai-f-heading); font-weight: 700; font-size: 4rem; line-height: 1; }
+.tkyakuzai-site .tkyakuzai-feature__num small { margin-left: 4px; font-size: var(--tkyakuzai-fs-l); }
+.tkyakuzai-site .tkyakuzai-feature__main p { max-width: var(--tkyakuzai-measure); }
+.tkyakuzai-site .tkyakuzai-feature__main .tkyakuzai-photo { background: var(--tkyakuzai-c-brand-deep); border-color: rgba(246, 243, 236, .3); color: var(--tkyakuzai-c-base); }
+
+.tkyakuzai-site .tkyakuzai-feature__rows { margin-top: var(--tkyakuzai-sp-4); border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-feature__row { display: grid; gap: var(--tkyakuzai-sp-1); padding-block: var(--tkyakuzai-sp-3); border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-feature__row-label { font-size: var(--tkyakuzai-fs-s); font-weight: 700; color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-feature__row-title { font-size: var(--tkyakuzai-fs-l); }
+.tkyakuzai-site .tkyakuzai-feature__row-body { max-width: var(--tkyakuzai-measure); }
+
+
+/* =========================================================
+   05 1日の流れ
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-schedule__list { border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-schedule__item { display: grid; grid-template-columns: minmax(7em, 2fr) 3fr; gap: var(--tkyakuzai-sp-2); padding-block: var(--tkyakuzai-sp-2); border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-schedule__time { font-family: var(--tkyakuzai-f-heading); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+
+/* =========================================================
+   06 先輩の声
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-voice__list { display: grid; gap: var(--tkyakuzai-sp-5); }
+.tkyakuzai-site .tkyakuzai-voice__item { display: grid; gap: var(--tkyakuzai-sp-3); }
+.tkyakuzai-site .tkyakuzai-voice__meta { font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); }
+.tkyakuzai-site .tkyakuzai-voice__name { font-size: var(--tkyakuzai-fs-l); }
+.tkyakuzai-site .tkyakuzai-voice__qa dt { margin-top: var(--tkyakuzai-sp-3); font-weight: 700; color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-voice__qa dt::before { content: "Q. "; font-family: var(--tkyakuzai-f-heading); color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-voice__qa dd { margin-top: 4px; }
+
+
+/* =========================================================
+   07 教育・資格
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-edu__list { border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-edu__item { padding-block: var(--tkyakuzai-sp-3); border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-edu__title { font-size: var(--tkyakuzai-fs-m); }
+.tkyakuzai-site .tkyakuzai-edu__item p { margin-top: 4px; max-width: var(--tkyakuzai-measure); }
+
+.tkyakuzai-site .tkyakuzai-certs { border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-certs__item { display: flex; align-items: baseline; justify-content: space-between; gap: var(--tkyakuzai-sp-2); padding-block: var(--tkyakuzai-sp-2); border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-certs__count { font-family: var(--tkyakuzai-f-heading); font-weight: 700; font-size: var(--tkyakuzai-fs-xl); line-height: 1; color: var(--tkyakuzai-c-brand); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tkyakuzai-site .tkyakuzai-certs__count small { margin-left: 2px; font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text); }
+
+
+/* =========================================================
+   08 募集要項（スマホではカード状）
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-table { width: 100%; border-collapse: collapse; }
+.tkyakuzai-site .tkyakuzai-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tkyakuzai-site .tkyakuzai-table tr { display: block; margin-bottom: var(--tkyakuzai-sp-2); padding: var(--tkyakuzai-sp-2); background: var(--tkyakuzai-c-paper); border: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-table th[scope="row"] {
+  display: block; margin-bottom: var(--tkyakuzai-sp-1); padding: 0 0 var(--tkyakuzai-sp-1);
+  border-bottom: 1px solid var(--tkyakuzai-c-line);
+  font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-m); text-align: left; color: var(--tkyakuzai-c-brand);
+}
+.tkyakuzai-site .tkyakuzai-table td { display: block; padding: 4px 0; }
+.tkyakuzai-site .tkyakuzai-table td::before { content: attr(data-label); display: block; font-size: var(--tkyakuzai-fs-s); font-weight: 700; color: var(--tkyakuzai-c-text-sub); }
+
+
+/* =========================================================
+   09 よくある質問
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-faq__list { border-top: 1px solid var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-faq__item { border-bottom: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-faq__q {
+  list-style: none;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  min-height: 60px; padding-block: var(--tkyakuzai-sp-2);
+  font-weight: 700;
+}
+.tkyakuzai-site .tkyakuzai-faq__q::-webkit-details-marker { display: none; }
+.tkyakuzai-site .tkyakuzai-faq__q::before { content: "Q"; font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-l); color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-faq__q::after { content: "＋"; color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-faq__item[open] .tkyakuzai-faq__q::after { content: "－"; }
+.tkyakuzai-site .tkyakuzai-faq__a { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding-bottom: var(--tkyakuzai-sp-3); }
+.tkyakuzai-site .tkyakuzai-faq__a::before { content: "A"; font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-l); line-height: 1.3; color: var(--tkyakuzai-c-brand); }
+
+
+/* =========================================================
+   10 見学・応募
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-entry__title { font-size: var(--tkyakuzai-fs-xl); }
+.tkyakuzai-site .tkyakuzai-entry__info { margin-top: var(--tkyakuzai-sp-3); }
+.tkyakuzai-site .tkyakuzai-entry__info > div + div { margin-top: var(--tkyakuzai-sp-2); }
+.tkyakuzai-site .tkyakuzai-entry__info dt { font-size: var(--tkyakuzai-fs-s); font-weight: 700; }
+.tkyakuzai-site .tkyakuzai-contact { display: grid; gap: var(--tkyakuzai-sp-2); margin-top: var(--tkyakuzai-sp-4); padding-top: var(--tkyakuzai-sp-3); border-top: 1px solid rgba(246, 243, 236, .4); }
+.tkyakuzai-site .tkyakuzai-contact__link {
+  display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 16px;
+  border: 1px solid rgba(246, 243, 236, .6);
+  font-size: var(--tkyakuzai-fs-m); font-weight: 700; text-decoration: none;
+  word-break: break-all;
+}
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-contact__link:hover { background: var(--tkyakuzai-c-base); color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-contact__link small { display: block; font-size: var(--tkyakuzai-fs-xs); font-weight: 700; }
+.tkyakuzai-site .tkyakuzai-contact__link .tkyakuzai-icon { width: 26px; height: 26px; }
+
+
+/* =========================================================
+   11 アクセス
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-access__address { font-style: normal; }
+.tkyakuzai-site .tkyakuzai-access__map { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: #E4E0D6; border: 1px solid var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-access__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+
+/* =========================================================
+   12 フッター
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-footer { padding-block: var(--tkyakuzai-sp-5) var(--tkyakuzai-sp-4); background: var(--tkyakuzai-c-text); color: #E9E6DF; font-size: var(--tkyakuzai-fs-s); }
+.tkyakuzai-site .tkyakuzai-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #E9E6DF; }
+.tkyakuzai-site .tkyakuzai-footer a:hover { color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-footer__name { font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-m); font-weight: 700; color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-footer__address { margin-top: var(--tkyakuzai-sp-2); font-style: normal; }
+.tkyakuzai-site .tkyakuzai-footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--tkyakuzai-sp-3); margin-top: var(--tkyakuzai-sp-2); }
+.tkyakuzai-site .tkyakuzai-footer__copy { margin-top: var(--tkyakuzai-sp-3); opacity: .8; }
+
+
+/* =========================================================
+   99 スマホ用の固定ボタン
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: var(--tkyakuzai-bar-h);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--tkyakuzai-c-paper);
+  border-top: 1px solid var(--tkyakuzai-c-line);
+}
+.tkyakuzai-site .tkyakuzai-bar__link { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; }
+.tkyakuzai-site .tkyakuzai-bar__link--visit { background: var(--tkyakuzai-c-accent-text); color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-bar__link--visit:hover { background: #8E3826; color: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-bar__link--tel { color: var(--tkyakuzai-c-brand); }
+
+
+/* =========================================================
+   768px〜
+   ========================================================= */
+@media (min-width: 768px) {
+  .tkyakuzai-site {
+    --tkyakuzai-gutter: 40px;
+    --tkyakuzai-fs-2xl: 3rem;
+    --tkyakuzai-fs-xl: 2.25rem;
+    --tkyakuzai-fs-num: 3.5rem;
+    --tkyakuzai-sp-section: 5.5rem;
+  }
+  .tkyakuzai-site .tkyakuzai-btn-row .tkyakuzai-btn { flex: 0 0 auto; }
+  .tkyakuzai-site .tkyakuzai-split { grid-template-columns: 1fr 1fr; gap: var(--tkyakuzai-sp-5); }
+
+  .tkyakuzai-site .tkyakuzai-numbers__list { grid-template-columns: repeat(3, 1fr); }
+  .tkyakuzai-site .tkyakuzai-numbers__item,
+  .tkyakuzai-site .tkyakuzai-numbers__item:nth-child(odd),
+  .tkyakuzai-site .tkyakuzai-numbers__item:nth-child(even) { padding: var(--tkyakuzai-sp-3) var(--tkyakuzai-sp-3) var(--tkyakuzai-sp-3) 0; border-right: 0; }
+  .tkyakuzai-site .tkyakuzai-numbers__item:not(:nth-child(3n)) { border-right: 1px solid var(--tkyakuzai-c-line); }
+  .tkyakuzai-site .tkyakuzai-numbers__item:not(:nth-child(3n + 1)) { padding-left: var(--tkyakuzai-sp-3); }
+
+  .tkyakuzai-site .tkyakuzai-job__body { grid-template-columns: 1fr 1fr; gap: var(--tkyakuzai-sp-4); }
+
+  .tkyakuzai-site .tkyakuzai-feature__row { grid-template-columns: 14em 1fr; column-gap: var(--tkyakuzai-sp-4); }
+  .tkyakuzai-site .tkyakuzai-feature__row-label { grid-column: 1; grid-row: 1; }
+  .tkyakuzai-site .tkyakuzai-feature__row-title { grid-column: 1; grid-row: 2; }
+  .tkyakuzai-site .tkyakuzai-feature__row-body { grid-column: 2; grid-row: 1 / span 2; }
+
+  .tkyakuzai-site .tkyakuzai-voice__list { grid-template-columns: 1fr 1fr; gap: var(--tkyakuzai-sp-4); }
+  .tkyakuzai-site .tkyakuzai-contact { grid-template-columns: 1fr 1fr; }
+
+  /* 表に戻す */
+  .tkyakuzai-site .tkyakuzai-table thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .tkyakuzai-site .tkyakuzai-table tr { display: table-row; margin: 0; padding: 0; border: 0; }
+  .tkyakuzai-site .tkyakuzai-table :is(th, td) { display: table-cell; padding: var(--tkyakuzai-sp-2); border-bottom: 1px solid var(--tkyakuzai-c-line); text-align: left; vertical-align: top; }
+  .tkyakuzai-site .tkyakuzai-table thead th { font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); border-bottom: 1px solid var(--tkyakuzai-c-text); }
+  .tkyakuzai-site .tkyakuzai-table th[scope="row"] { display: table-cell; width: 9em; margin: 0; padding: var(--tkyakuzai-sp-2); border-bottom: 1px solid var(--tkyakuzai-c-line); font-size: var(--tkyakuzai-fs-base); }
+  .tkyakuzai-site .tkyakuzai-table tbody tr { background: var(--tkyakuzai-c-paper); }
+  .tkyakuzai-site .tkyakuzai-table td::before { display: none; }
+}
+
+/* WordPress の管理バーは、600px 以下ではスクロールで消えるので固定ヘッダーは上に詰める */
+@media (max-width: 600px) {
+  .tkyakuzai-site { --tkyakuzai-adminbar: 0px; }
+}
+
+
+/* =========================================================
+   1024px〜
+   ========================================================= */
+@media (min-width: 1024px) {
+  .tkyakuzai-site {
+    --tkyakuzai-gutter: 48px;
+    --tkyakuzai-fs-2xl: 3.5rem;
+    --tkyakuzai-header-h: 72px;
+    --tkyakuzai-bar-h: 0px;
+  }
+  .tkyakuzai-site .tkyakuzai-menu,
+  .tkyakuzai-site .tkyakuzai-bar { display: none; }
+  .tkyakuzai-site .tkyakuzai-gnav { display: flex; align-items: center; gap: var(--tkyakuzai-sp-3); }
+  .tkyakuzai-site .tkyakuzai-gnav a:not(.tkyakuzai-btn) {
+    display: inline-flex; align-items: center; min-height: 44px;
+    border-bottom: 1px solid transparent;
+    font-size: var(--tkyakuzai-fs-s); font-weight: 700; color: var(--tkyakuzai-c-text); text-decoration: none;
+  }
+  .tkyakuzai-site .tkyakuzai-gnav a:not(.tkyakuzai-btn):hover { color: var(--tkyakuzai-c-brand); border-bottom-color: var(--tkyakuzai-c-accent); }
+  .tkyakuzai-site .tkyakuzai-gnav .tkyakuzai-btn { min-height: 44px; padding: .5em 1.2em; font-size: var(--tkyakuzai-fs-s); }
+
+  .tkyakuzai-site .tkyakuzai-mv { padding-block: var(--tkyakuzai-sp-6) var(--tkyakuzai-sp-section); }
+  .tkyakuzai-site .tkyakuzai-mv__grid { grid-template-columns: 5fr 6fr; gap: var(--tkyakuzai-sp-6); align-items: center; }
+  .tkyakuzai-site .tkyakuzai-mv .tkyakuzai-photo--tall { aspect-ratio: 5 / 4; }
+
+  .tkyakuzai-site .tkyakuzai-feature__main { grid-template-columns: 1fr 1fr; gap: var(--tkyakuzai-sp-5); margin-inline: 0; padding: var(--tkyakuzai-sp-5); align-items: center; }
+  .tkyakuzai-site .tkyakuzai-voice__item { grid-template-columns: 180px 1fr; align-items: start; }
+
+  .tkyakuzai-site .tkyakuzai-footer .tkyakuzai-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--tkyakuzai-sp-4); }
+  .tkyakuzai-site .tkyakuzai-footer__links { margin-top: 0; justify-content: flex-end; }
+  .tkyakuzai-site .tkyakuzai-footer__copy { grid-column: 1 / -1; }
+}
+
+
+/* =========================================================
+   1280px〜
+   ========================================================= */
+@media (min-width: 1280px) {
+  .tkyakuzai-site { --tkyakuzai-fs-2xl: 4rem; --tkyakuzai-fs-num: 4rem; }
+}
+
+
+/* 「動きを減らす」設定の人にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  .tkyakuzai-site .tkyakuzai-btn,
+  .tkyakuzai-site .tkyakuzai-menu__bars span,
+  .tkyakuzai-site .tkyakuzai-menu__bars::before,
+  .tkyakuzai-site .tkyakuzai-menu__bars::after { transition: none; }
+}
