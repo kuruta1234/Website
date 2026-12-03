@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>くすりびより｜薬剤師のための求人サイト</title>
+  <meta name="description" content="薬剤師のための、かわいくて楽しい求人サイト。調剤薬局・病院・ドラッグストアの求人をかんたん検索。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ph">
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="ph-header">
+    <div class="ph-container ph-header__inner">
+      <a href="#" class="ph-logo">
+        <span class="ph-logo__icon">💊</span>
+        <span class="ph-logo__text">くすり<span>びより</span></span>
+      </a>
+      <nav class="ph-nav" id="phNav">
+        <a href="#jobs">求人をさがす</a>
+        <a href="#features">選ばれる理由</a>
+        <a href="#voice">先輩の声</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#entry" class="ph-btn ph-btn--small">無料で登録</a>
+      </nav>
+      <button class="ph-menu-btn" id="phMenuBtn" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== ヒーロー ===== -->
+  <section class="ph-hero">
+    <div class="ph-bubbles" aria-hidden="true">
+      <span>💊</span><span>🌸</span><span>✨</span><span>🧪</span><span>💖</span><span>🍀</span>
+    </div>
+    <div class="ph-container ph-hero__inner">
+      <div class="ph-hero__text">
+        <p class="ph-hero__badge">薬剤師さん専用の求人サイト</p>
+        <h1 class="ph-hero__title">
+          わたしらしく働ける<br>
+          <span class="ph-marker">ステキな職場</span>、<br>
+          見つけよう。
+        </h1>
+        <p class="ph-hero__lead">
+          調剤薬局・病院・ドラッグストアまで。<br>
+          ゆるっと探せて、ちゃんと見つかる。
+        </p>
+
+        <form class="ph-search" id="phSearch">
+          <select name="area" aria-label="エリア">
+            <option value="">エリアをえらぶ</option>
+            <option>東京都</option>
+            <option>神奈川県</option>
+            <option>大阪府</option>
+            <option>愛知県</option>
+            <option>福岡県</option>
+          </select>
+          <select name="type" aria-label="職場のタイプ">
+            <option value="">職場のタイプ</option>
+            <option value="pharmacy">調剤薬局</option>
+            <option value="hospital">病院</option>
+            <option value="drugstore">ドラッグストア</option>
+          </select>
+          <button type="submit" class="ph-btn">🔍 さがす</button>
+        </form>
+
+        <ul class="ph-stats">
+          <li><strong class="ph-count" data-target="12480">0</strong><span>件の求人</span></li>
+          <li><strong class="ph-count" data-target="96">0</strong><span>% 満足度</span></li>
+          <li><strong class="ph-count" data-target="3200">0</strong><span>社の掲載</span></li>
+        </ul>
+      </div>
+
+      <div class="ph-hero__visual" aria-hidden="true">
+        <div class="ph-blob"></div>
+        <div class="ph-character">
+          <div class="ph-character__face">
+            <span class="ph-eye"></span><span class="ph-eye"></span>
+            <span class="ph-cheek"></span><span class="ph-cheek"></span>
+            <span class="ph-mouth"></span>
+          </div>
+          <div class="ph-character__cap">＋</div>
+        </div>
+        <div class="ph-float-card ph-float-card--1">🏖 年間休日125日</div>
+        <div class="ph-float-card ph-float-card--2">💰 年収600万〜</div>
+        <div class="ph-float-card ph-float-card--3">⏰ 残業ほぼなし</div>
+      </div>
+    </div>
+    <div class="ph-wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== 人気のこだわり条件 ===== -->
+  <section class="ph-tags-section">
+    <div class="ph-container">
+      <h2 class="ph-section-title"><span>Popular</span>人気のこだわり条件</h2>
+      <ul class="ph-tags">
+        <li><a href="#jobs">🌿 土日休み</a></li>
+        <li><a href="#jobs">👶 子育て応援</a></li>
+        <li><a href="#jobs">🚃 駅チカ</a></li>
+        <li><a href="#jobs">📚 研修充実</a></li>
+        <li><a href="#jobs">🕘 時短OK</a></li>
+        <li><a href="#jobs">🔰 ブランクOK</a></li>
+        <li><a href="#jobs">🏠 住宅手当</a></li>
+        <li><a href="#jobs">✈️ 引越しサポート</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 求人一覧 ===== -->
+  <section class="ph-jobs" id="jobs">
+    <div class="ph-container">
+      <h2 class="ph-section-title"><span>New Jobs</span>新着の求人</h2>
+
+      <div class="ph-filter" role="tablist">
+        <button class="ph-filter__btn is-active" data-filter="all">すべて</button>
+        <button class="ph-filter__btn" data-filter="pharmacy">💊 調剤薬局</button>
+        <button class="ph-filter__btn" data-filter="hospital">🏥 病院</button>
+        <button class="ph-filter__btn" data-filter="drugstore">🛍 ドラッグストア</button>
+      </div>
+
+      <div class="ph-job-list">
+        <article class="ph-job-card" data-type="pharmacy">
+          <div class="ph-job-card__head ph-bg-mint">
+            <span class="ph-job-card__label">調剤薬局</span>
+            <button class="ph-fav" aria-label="お気に入り">♡</button>
+            <div class="ph-job-card__emoji">💊</div>
+          </div>
+          <div class="ph-job-card__body">
+            <p class="ph-job-card__area">📍 東京都 世田谷区</p>
+            <h3 class="ph-job-card__title">にこにこ薬局 三軒茶屋店</h3>
+            <p class="ph-job-card__salary">年収 <strong>550〜650</strong> 万円</p>
+            <ul class="ph-job-card__tags">
+              <li>土日休み</li><li>駅チカ</li><li>残業少なめ</li>
+            </ul>
+            <a href="#" class="ph-btn ph-btn--block">くわしく見る</a>
+          </div>
+        </article>
+
+        <article class="ph-job-card" data-type="hospital">
+          <div class="ph-job-card__head ph-bg-blue">
+            <span class="ph-job-card__label">病院</span>
+            <button class="ph-fav" aria-label="お気に入り">♡</button>
+            <div class="ph-job-card__emoji">🏥</div>
+          </div>
+          <div class="ph-job-card__body">
+            <p class="ph-job-card__area">📍 神奈川県 横浜市</p>
+            <h3 class="ph-job-card__title">みなとみらい総合病院</h3>
+            <p class="ph-job-card__salary">年収 <strong>500〜620</strong> 万円</p>
+            <ul class="ph-job-card__tags">
+              <li>研修充実</li><li>病棟業務</li><li>寮あり</li>
+            </ul>
+            <a href="#" class="ph-btn ph-btn--block">くわしく見る</a>
+          </div>
+        </article>
+
+        <article class="ph-job-card" data-type="drugstore">
+          <div class="ph-job-card__head ph-bg-yellow">
+            <span class="ph-job-card__label">ドラッグストア</span>
+            <button class="ph-fav" aria-label="お気に入り">♡</button>
+            <div class="ph-job-card__emoji">🛍</div>
+          </div>
+          <div class="ph-job-card__body">
+            <p class="ph-job-card__area">📍 大阪府 大阪市</p>
+            <h3 class="ph-job-card__title">ハッピードラッグ 梅田店</h3>
+            <p class="ph-job-card__salary">年収 <strong>600〜700</strong> 万円</p>
+            <ul class="ph-job-card__tags">
+              <li>高収入</li><li>OTC</li><li>昇給あり</li>
+            </ul>
+            <a href="#" class="ph-btn ph-btn--block">くわしく見る</a>
+          </div>
+        </article>
+
+        <article class="ph-job-card" data-type="pharmacy">
+          <div class="ph-job-card__head ph-bg-pink">
+            <span class="ph-job-card__label">調剤薬局</span>
+            <button class="ph-fav" aria-label="お気に入り">♡</button>
+            <div class="ph-job-card__emoji">🌸</div>
+          </div>
+          <div class="ph-job-card__body">
+            <p class="ph-job-card__area">📍 福岡県 福岡市</p>
+            <h3 class="ph-job-card__title">さくら調剤薬局 天神店</h3>
+            <p class="ph-job-card__salary">時給 <strong>2,300〜2,800</strong> 円</p>
+            <ul class="ph-job-card__tags">
+              <li>パートOK</li><li>子育て応援</li><li>ブランクOK</li>
+            </ul>
+            <a href="#" class="ph-btn ph-btn--block">くわしく見る</a>
+          </div>
+        </article>
+
+        <article class="ph-job-card" data-type="hospital">
+          <div class="ph-job-card__head ph-bg-purple">
+            <span class="ph-job-card__label">病院</span>
+            <button class="ph-fav" aria-label="お気に入り">♡</button>
+            <div class="ph-job-card__emoji">🩺</div>
+          </div>
+          <div class="ph-job-card__body">
+            <p class="ph-job-card__area">📍 愛知県 名古屋市</p>
+            <h3 class="ph-job-card__title">あおぞらクリニック病院</h3>
+            <p class="ph-job-card__salary">年収 <strong>480〜580</strong> 万円</p>
+            <ul class="ph-job-card__tags">
+              <li>年間休日120日</li><li>チーム医療</li>
+            </ul>
+            <a href="#" class="ph-btn ph-btn--block">くわしく見る</a>
+          </div>
+        </article>
+
+        <article class="ph-job-card" data-type="drugstore">
+          <div class="ph-job-card__head ph-bg-mint">
+            <span class="ph-job-card__label">ドラッグストア</span>
+            <button class="ph-fav" aria-label="お気に入り">♡</button>
+            <div class="ph-job-card__emoji">🧴</div>
+          </div>
+          <div class="ph-job-card__body">
+            <p class="ph-job-card__area">📍 東京都 渋谷区</p>
+            <h3 class="ph-job-card__title">ポップドラッグ 渋谷駅前店</h3>
+            <p class="ph-job-card__salary">年収 <strong>620〜750</strong> 万円</p>
+            <ul class="ph-job-card__tags">
+              <li>駅チカ</li><li>管理薬剤師</li><li>賞与年2回</li>
+            </ul>
+            <a href="#" class="ph-btn ph-btn--block">くわしく見る</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="ph-empty" id="phEmpty" hidden>条件に合う求人が見つかりませんでした 🥲</p>
+
+      <div class="ph-center">
+        <a href="#" class="ph-btn ph-btn--outline">もっと求人を見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 選ばれる理由 ===== -->
+  <section class="ph-features" id="features">
+    <div class="ph-container">
+      <h2 class="ph-section-title"><span>Reasons</span>くすりびよりが選ばれる理由</h2>
+      <div class="ph-feature-list">
+        <div class="ph-feature ph-reveal">
+          <div class="ph-feature__icon">🎀</div>
+          <h3>薬剤師さん専門</h3>
+          <p>薬剤師の求人だけを集めているから、ムダなく探せます。</p>
+        </div>
+        <div class="ph-feature ph-reveal">
+          <div class="ph-feature__icon">💬</div>
+          <h3>LINEで気軽に相談</h3>
+          <p>専任アドバイザーにLINEでいつでも相談OK。電話が苦手でも安心。</p>
+        </div>
+        <div class="ph-feature ph-reveal">
+          <div class="ph-feature__icon">🔍</div>
+          <h3>職場のリアルがわかる</h3>
+          <p>雰囲気・人間関係・残業時間まで、取材した生の情報をお届け。</p>
+        </div>
+        <div class="ph-feature ph-reveal">
+          <div class="ph-feature__icon">🎁</div>
+          <h3>ぜんぶ無料</h3>
+          <p>登録から入職まで、費用は一切かかりません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ご利用の流れ ===== -->
+  <section class="ph-steps">
+    <div class="ph-container">
+      <h2 class="ph-section-title"><span>Flow</span>ご利用の流れ</h2>
+      <ol class="ph-step-list">
+        <li class="ph-reveal"><span class="ph-step__num">1</span><strong>かんたん登録</strong><p>1分で完了！</p></li>
+        <li class="ph-reveal"><span class="ph-step__num">2</span><strong>アドバイザーと相談</strong><p>希望をゆっくり聞きます</p></li>
+        <li class="ph-reveal"><span class="ph-step__num">3</span><strong>求人のご紹介・面接</strong><p>日程調整もおまかせ</p></li>
+        <li class="ph-reveal"><span class="ph-step__num">4</span><strong>内定・入職🎉</strong><p>入職後もサポート</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 先輩の声 ===== -->
+  <section class="ph-voice" id="voice">
+    <div class="ph-container">
+      <h2 class="ph-section-title"><span>Voice</span>先輩薬剤師の声</h2>
+      <div class="ph-voice-list">
+        <figure class="ph-voice-card ph-reveal">
+          <div class="ph-voice-card__avatar">👩‍⚕️</div>
+          <blockquote>子育てと両立できる職場が見つかりました！LINEで相談できたのがすごく楽でした。</blockquote>
+          <figcaption>Aさん（30代・調剤薬局）</figcaption>
+        </figure>
+        <figure class="ph-voice-card ph-reveal">
+          <div class="ph-voice-card__avatar">👨‍⚕️</div>
+          <blockquote>病院での経験を活かしたくて相談。希望どおり年収もアップしました！</blockquote>
+          <figcaption>Kさん（20代・病院）</figcaption>
+        </figure>
+        <figure class="ph-voice-card ph-reveal">
+          <div class="ph-voice-card__avatar">🧑‍⚕️</div>
+          <blockquote>ブランク5年でも不安なく復帰できました。研修が手厚くて助かってます。</blockquote>
+          <figcaption>Mさん（40代・ドラッグストア）</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== よくある質問 ===== -->
+  <section class="ph-faq" id="faq">
+    <div class="ph-container ph-container--narrow">
+      <h2 class="ph-section-title"><span>FAQ</span>よくある質問</h2>
+      <div class="ph-faq-list">
+        <div class="ph-faq-item">
+          <button class="ph-faq-item__q" aria-expanded="false">本当に無料で使えますか？</button>
+          <div class="ph-faq-item__a"><p>はい、求職者さまは登録から入職まで完全無料でご利用いただけます。</p></div>
+        </div>
+        <div class="ph-faq-item">
+          <button class="ph-faq-item__q" aria-expanded="false">今すぐ転職する予定がなくても大丈夫？</button>
+          <div class="ph-faq-item__a"><p>もちろんOKです！情報収集だけでもお気軽にどうぞ。</p></div>
+        </div>
+        <div class="ph-faq-item">
+          <button class="ph-faq-item__q" aria-expanded="false">パート・派遣の求人もありますか？</button>
+          <div class="ph-faq-item__a"><p>正社員はもちろん、パート・派遣・単発の求人も多数ご用意しています。</p></div>
+        </div>
+        <div class="ph-faq-item">
+          <button class="ph-faq-item__q" aria-expanded="false">今の職場に知られずに転職活動できますか？</button>
+          <div class="ph-faq-item__a"><p>個人情報は厳重に管理し、ご本人の同意なく応募先に開示することはありません。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="ph-cta" id="entry">
+    <div class="ph-container ph-cta__inner">
+      <p class="ph-cta__sub">＼ 1分でかんたん ／</p>
+      <h2 class="ph-cta__title">まずは無料登録して<br>ステキな求人をチェック！</h2>
+      <a href="#" class="ph-btn ph-btn--large ph-btn--white">💖 無料で登録する</a>
+    </div>
+  </section>
+
+  <!-- ===== フッター ===== -->
+  <footer class="ph-footer">
+    <div class="ph-container">
+      <a href="#" class="ph-logo ph-logo--footer">
+        <span class="ph-logo__icon">💊</span>
+        <span class="ph-logo__text">くすり<span>びより</span></span>
+      </a>
+      <ul class="ph-footer__links">
+        <li><a href="#">運営会社</a></li>
+        <li><a href="#">利用規約</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+      </ul>
+      <p class="ph-footer__copy">&copy; <span id="phYear"></span> くすりびより</p>
+    </div>
+  </footer>
+
+  <button class="ph-to-top" id="phToTop" aria-label="ページの先頭へ">↑</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
