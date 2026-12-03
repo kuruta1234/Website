@@ -133,7 +133,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	wp_enqueue_style(
 		'tkyakuzai-fonts',
-		'https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap',
 		array(),
 		null
 	);
@@ -218,21 +218,25 @@ WordPressの編集画面で、どこに何があるかがすぐ分かるよう�
 - 「未来を共に創る」「あなたの可能性を最大限に」のような、どの病院にも当てはまるキャッチコピー
 - 外国人モデルのフリー素材写真、AIで生成した人物写真
 - 角丸が大きすぎるボタンや、影の強いカードの多用
-- 看護師サイトのデザイン（藍鼠の配色、丸ゴシックの見出し、構成）をそのまま流用する
+- 看護師サイトのデザイン（藍鼠の配色、構成）をそのまま流用する。丸ゴシックの見出しは使ってよいが、色・レイアウトは薬剤師サイト独自にする
 
 ### やること
 - **主役は、具体的な業務と数字**。例：「FDG検定を製造日ごとに8項目」「抗がん剤は安全キャビネットで無菌調製」
 - 見出しは短く、言い切る形にする。例：「病棟に、薬剤師がいる。」
 - 写真は**病院の実写だけ**を使う。届くまでは、グレーの枠に「写真：調剤室の様子（実写を差し替え）」と書いて残す
-- 文字組みは雑誌の誌面を参考にする。左に寄せたレイアウトや、大きな数字と小さな説明文の組み合わせで、余白にメリハリをつける
-- 色は落ち着いた2色＋アクセント1色まで（変数は `.tkyakuzai-site` の中で定義）
-  - `--tkyakuzai-c-brand: #1F4D45;`（深緑）
-  - `--tkyakuzai-c-base: #F6F3EC;`（生成り色）
-  - `--tkyakuzai-c-text: #222;`（墨色）
-  - `--tkyakuzai-c-accent: #C8553D;`（朱色）
+- **雰囲気は「少し可愛くて明るい」**。信頼感は保ちつつ、やわらかい角丸、淡い背景色、波形の区切り、マーカー風の下線で親しみやすくする
+- 左に寄せたレイアウトや、大きな数字と小さな説明文の組み合わせで、余白にメリハリをつける
+- 色は緑＋白＋コーラルを基本にし、淡い色（ミント・ピーチ・クリーム）を背景に使う（変数は `.tkyakuzai-site` の中で定義）
+  - `--tkyakuzai-c-brand: #2F7A68;`（緑：塗り用。白文字を載せられる）
+  - `--tkyakuzai-c-brand-text: #276B5B;`（緑：文字用。淡い背景の上でも 4.5:1 以上）
+  - `--tkyakuzai-c-base: #FFFCF7;`（生成り）
+  - `--tkyakuzai-c-text: #2B2B2B;`（墨色）
+  - `--tkyakuzai-c-accent: #F07B67;`（コーラル：線・飾り用）
+  - `--tkyakuzai-c-accent-text: #B84A38;`（コーラル：文字・ボタン用）
+  - 淡い背景：`--tkyakuzai-c-mint: #E6F4EF;`、`--tkyakuzai-c-peach: #FFEDE6;`、`--tkyakuzai-c-cream: #FFF4D6;`
   - ロゴの色が決まったら `--tkyakuzai-c-brand` を差し替える
 - フォント（Google Fonts。4-4 のコードで薬剤師ページだけに読み込む）
-  - 見出し：`Shippori Mincho B1`
+  - 見出し・数字：`Zen Maru Gothic`（丸みのある書体）
   - 本文：`BIZ UDPGothic`（読みやすさ重視）
 - アイコンを使う場合は、細い線の SVG を自作する。数は最小限にする
 
