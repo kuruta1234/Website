@@ -20,6 +20,14 @@
     if (mq.addEventListener) mq.addEventListener('change', close);
   }
 
+  // 「上へ戻る」ボタン：少しスクロールしたら表示
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    var onScroll = function () { toTop.classList.toggle('is-show', window.scrollY > 600); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   // コピーライトの年
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
