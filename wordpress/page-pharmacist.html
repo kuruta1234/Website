@@ -18,8 +18,11 @@
     <!-- ▼ ロゴ（画像が届いたら <img> に差し替え） -->
     <!-- ★要確認：病院からロゴ画像を受け取ったら差し替え -->
     <a class="tkyakuzai-header__logo" href="#tkyakuzai-top">
-      <span class="tkyakuzai-header__logo-name">高井病院 薬剤部</span>
-      <span class="tkyakuzai-header__logo-sub">薬剤師 採用サイト</span>
+      <svg class="tkyakuzai-header__logo-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="17" cy="17" r="15.5" fill="#E6F4EF" stroke="none"/><g transform="rotate(-35 17 17)"><rect x="7" y="13" width="20" height="8" rx="4"/><path d="M17 13v8"/></g></svg>
+      <span>
+        <span class="tkyakuzai-header__logo-name">高井病院 薬剤部</span>
+        <span class="tkyakuzai-header__logo-sub">薬剤師 採用サイト</span>
+      </span>
     </a>
 
     <!-- ▼ PC 用メニュー（1024px 以上で表示） -->
@@ -77,7 +80,10 @@
       <!-- ▼ 写真 -->
       <!-- ★写真差し替え：病棟で患者さまと話す薬剤師の実写（縦長 4:5）
            差し替え例：<img src="（画像URL）" alt="病棟で患者さまに薬の説明をする薬剤師" width="800" height="1000" loading="lazy"> -->
-      <div class="tkyakuzai-photo tkyakuzai-photo--tall">写真：病棟で患者さまと話す薬剤師<br>（実写を差し替え）</div>
+      <div class="tkyakuzai-mv__visual">
+        <div class="tkyakuzai-photo tkyakuzai-photo--tall">写真：病棟で患者さまと話す薬剤師<br>（実写を差し替え）</div>
+        <p class="tkyakuzai-mv__badge">各病棟に担当薬剤師</p>
+      </div>
 
     </div>
 
@@ -101,12 +107,12 @@
      ■ 02 数字で見る薬剤部（NUMBERS）
      確認済みの数字だけを載せる。1つの数字 = 1つの <div class="tkyakuzai-numbers__item">
      ========================================================== -->
-<section class="tkyakuzai-numbers tkyakuzai-section tkyakuzai-section--paper" aria-labelledby="tkyakuzai-numbers-title">
+<section class="tkyakuzai-numbers tkyakuzai-section tkyakuzai-section--mint tkyakuzai-wave" aria-labelledby="tkyakuzai-numbers-title">
   <div class="tkyakuzai-inner">
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">NUMBERS</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-numbers-title">数字で見る、高井病院。</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-numbers-title">数字で見る、<span class="tkyakuzai-mark">高井病院</span>。</h2>
     </div>
 
     <!-- ▼ 数字の一覧（薬剤師の人数は確認が取れるまで載せない） -->
@@ -132,7 +138,7 @@
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">WORK</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-work-title">薬剤師の仕事。</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-work-title">薬剤師の<span class="tkyakuzai-mark">仕事</span>。</h2>
       <p class="tkyakuzai-head__lead">「患者様にとって有効かつ安全な薬物治療をサポートいたします。」これが薬剤部のメッセージです。項目を押すと、くわしい内容が開きます。</p>
     </div>
 
@@ -251,12 +257,12 @@
      ■ 04 ここにしかない仕事（FEATURE）
      FDG品質試験（大きく）と、陽子線治療・PETのある環境、地域の薬局との連携
      ========================================================== -->
-<section class="tkyakuzai-feature tkyakuzai-section tkyakuzai-section--paper" id="tkyakuzai-feature" aria-labelledby="tkyakuzai-feature-title">
+<section class="tkyakuzai-feature tkyakuzai-section tkyakuzai-section--cream tkyakuzai-wave" id="tkyakuzai-feature" aria-labelledby="tkyakuzai-feature-title">
   <div class="tkyakuzai-inner">
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">FEATURE</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-feature-title">ここで出会える仕事。</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-feature-title">ここで出会える<span class="tkyakuzai-mark">仕事</span>。</h2>
       <p class="tkyakuzai-head__lead">病院薬剤師としては珍しい業務や、専門的な治療に関わる仕事があります。</p>
     </div>
 
@@ -309,7 +315,7 @@
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">SCHEDULE</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-schedule-title">1日の流れ</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-schedule-title">ある日の、<span class="tkyakuzai-mark">1日</span>。</h2>
       <p class="tkyakuzai-head__lead">薬剤師の1日の例です。内容は病院に確認中のため、ひな形として載せています。</p>
     </div>
 
@@ -331,12 +337,12 @@
      ■ 06 先輩の声（VOICE）
      ひな形と質問項目のみ。作り話は書かない。取材後に【要確認】を差し替え
      ========================================================== -->
-<section class="tkyakuzai-voice tkyakuzai-section tkyakuzai-section--paper" id="tkyakuzai-voice" aria-labelledby="tkyakuzai-voice-title">
+<section class="tkyakuzai-voice tkyakuzai-section tkyakuzai-section--peach tkyakuzai-wave" id="tkyakuzai-voice" aria-labelledby="tkyakuzai-voice-title">
   <div class="tkyakuzai-inner">
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">VOICE</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-voice-title">先輩の声</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-voice-title"><span class="tkyakuzai-mark">先輩</span>の声</h2>
       <p class="tkyakuzai-head__lead">インタビューは準備中です。下の質問項目で取材し、内容を掲載します。</p>
     </div>
 
@@ -344,12 +350,13 @@
       <!-- ▼ 先輩 1（新卒入職）。取材した内容で【要確認】を差し替え -->
       <!-- ★要確認：病院から先輩の写真・入職年・名前・回答を受け取ったら差し替え -->
       <article class="tkyakuzai-voice__item">
-        <!-- ★写真差し替え：先輩薬剤師（新卒入職）の顔写真（正方形 1:1） -->
-        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真：先輩薬剤師（新卒入職）<br>（実写を差し替え）</div>
+        <!-- ★写真差し替え：先輩薬剤師（新卒入職）の顔写真（正方形 1:1。丸く切り抜いて表示） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真<br>（実写を差し替え）</div>
         <div>
           <p class="tkyakuzai-voice__meta"><span class="tkyakuzai-todo">【要確認：入職年（新卒入職）】</span></p>
           <h3 class="tkyakuzai-voice__name"><span class="tkyakuzai-todo">【要確認：お名前（イニシャル可）】</span></h3>
-          <dl class="tkyakuzai-voice__qa">
+        </div>
+        <dl class="tkyakuzai-voice__qa">
             <dt>高井病院を選んだ理由は何ですか？</dt>
             <dd><span class="tkyakuzai-todo">【要確認：回答】</span></dd>
             <dt>いま担当している業務を教えてください。</dt>
@@ -358,19 +365,19 @@
             <dd><span class="tkyakuzai-todo">【要確認：回答】</span></dd>
             <dt>応募を考えているあなたへ、ひとことお願いします。</dt>
             <dd><span class="tkyakuzai-todo">【要確認：回答】</span></dd>
-          </dl>
-        </div>
+        </dl>
       </article>
 
       <!-- ▼ 先輩 2（中途入職）。取材した内容で【要確認】を差し替え -->
       <!-- ★要確認：病院から先輩の写真・入職年・名前・回答を受け取ったら差し替え -->
       <article class="tkyakuzai-voice__item">
-        <!-- ★写真差し替え：先輩薬剤師（中途入職）の顔写真（正方形 1:1） -->
-        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真：先輩薬剤師（中途入職）<br>（実写を差し替え）</div>
+        <!-- ★写真差し替え：先輩薬剤師（中途入職）の顔写真（正方形 1:1。丸く切り抜いて表示） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真<br>（実写を差し替え）</div>
         <div>
           <p class="tkyakuzai-voice__meta"><span class="tkyakuzai-todo">【要確認：入職年（中途入職）】</span></p>
           <h3 class="tkyakuzai-voice__name"><span class="tkyakuzai-todo">【要確認：お名前（イニシャル可）】</span></h3>
-          <dl class="tkyakuzai-voice__qa">
+        </div>
+        <dl class="tkyakuzai-voice__qa">
             <dt>高井病院を選んだ理由は何ですか？</dt>
             <dd><span class="tkyakuzai-todo">【要確認：回答】</span></dd>
             <dt>いま担当している業務を教えてください。</dt>
@@ -379,8 +386,7 @@
             <dd><span class="tkyakuzai-todo">【要確認：回答】</span></dd>
             <dt>応募を考えているあなたへ、ひとことお願いします。</dt>
             <dd><span class="tkyakuzai-todo">【要確認：回答】</span></dd>
-          </dl>
-        </div>
+        </dl>
       </article>
     </div>
   </div>
@@ -397,7 +403,7 @@
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">EDUCATION</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-education-title">認定資格を持つ薬剤師がいます。</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-education-title">認定資格を持つ<span class="tkyakuzai-mark">薬剤師</span>がいます。</h2>
       <p class="tkyakuzai-head__lead">薬剤部には、さまざまな認定資格を持つ薬剤師がいます。学会への参加や発表も後押ししています。</p>
     </div>
 
@@ -453,12 +459,12 @@
      表。すべて【要確認】から始める。1行 = 1項目（新卒／中途）。スマホではカード状になる
      ========================================================== -->
 <!-- 求人の構造化データ（JobPosting）は、募集要項が確定してから追加する -->
-<section class="tkyakuzai-recruit tkyakuzai-section tkyakuzai-section--paper" id="tkyakuzai-recruit" aria-labelledby="tkyakuzai-recruit-title">
+<section class="tkyakuzai-recruit tkyakuzai-section tkyakuzai-section--mint tkyakuzai-wave" id="tkyakuzai-recruit" aria-labelledby="tkyakuzai-recruit-title">
   <div class="tkyakuzai-inner">
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">RECRUIT</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-recruit-title">募集要項</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-recruit-title"><span class="tkyakuzai-mark">募集要項</span></h2>
       <p class="tkyakuzai-head__lead">募集内容は病院に確認中です。確定したものから順に掲載します。</p>
     </div>
 
@@ -545,7 +551,7 @@
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">FAQ</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-faq-title">よくある質問</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-faq-title">よくある<span class="tkyakuzai-mark">質問</span></h2>
       <p class="tkyakuzai-head__lead">質問を押すと、答えが開きます。</p>
     </div>
 
@@ -586,7 +592,7 @@
      ■ 10 見学・応募（ENTRY）
      見学・説明会の案内と、総務課の電話・メール。応募フォームは送信先が決まるまで作らない
      ========================================================== -->
-<section class="tkyakuzai-entry tkyakuzai-section tkyakuzai-section--brand" id="tkyakuzai-entry" aria-labelledby="tkyakuzai-entry-title">
+<section class="tkyakuzai-entry tkyakuzai-section tkyakuzai-section--brand tkyakuzai-wave" id="tkyakuzai-entry" aria-labelledby="tkyakuzai-entry-title">
   <div class="tkyakuzai-inner">
     <div class="tkyakuzai-split">
       <!-- ▼ 見出し -->
@@ -625,7 +631,7 @@
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">ACCESS</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-access-title">アクセス</h2>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-access-title"><span class="tkyakuzai-mark">アクセス</span></h2>
     </div>
       <!-- ▼ 住所 -->
       <address class="tkyakuzai-access__address tkyakuzai-stack">
