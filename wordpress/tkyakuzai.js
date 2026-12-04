@@ -93,10 +93,14 @@
       timer = (paused || hold) ? null : setInterval(() => show(current + 1), INTERVAL);
     }
 
-    mv.addEventListener('mouseenter', () => { hold = true; restart(); });
-    mv.addEventListener('mouseleave', () => { hold = false; restart(); });
-    mv.addEventListener('focusin', () => { hold = true; restart(); });
-    mv.addEventListener('focusout', () => { hold = false; restart(); });
+    // マウスを乗せている間だけ止める（スマホのタップでは止めない）
+    mv.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hold = true; restart(); } });
+    mv.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hold = false; restart(); } });
+    // キーボードで点やボタンに移動している間だけ止める（クリック・タップでは止めない）
+    mv.addEventListener('focusin', (e) => {
+      if (e.target.matches && e.target.matches(':focus-visible')) { hold = true; restart(); }
+    });
+    mv.addEventListener('focusout', () => { if (hold) { hold = false; restart(); } });
     document.addEventListener('visibilitychange', () => { hold = document.hidden; restart(); });
 
     show(current);
