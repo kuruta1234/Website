@@ -77,12 +77,22 @@
         </div>
       </div>
 
-      <!-- ▼ 写真 -->
-      <!-- ★写真差し替え：病棟で患者さまと話す薬剤師の実写（縦長 4:5）
-           差し替え例：<img src="（画像URL）" alt="病棟で患者さまに薬の説明をする薬剤師" width="800" height="1000" loading="lazy"> -->
-      <div class="tkyakuzai-mv__visual">
-        <div class="tkyakuzai-photo tkyakuzai-photo--tall">写真：病棟で患者さまと話す薬剤師<br>（実写を差し替え）</div>
-        <p class="tkyakuzai-mv__badge">各病棟に担当薬剤師</p>
+      <!-- ▼ 写真（cut-1e〜4e を順番に切り替え）
+           写真を増やすときは <img> を1行足す。最初の1枚だけ tkyakuzai-is-active を付ける
+           alt（写真の説明）は、写っている内容に合わせて直す
+           JavaScriptが動かないときは、1枚目だけが表示される -->
+      <div class="tkyakuzai-mv__media tkyakuzai-js-mv">
+        <div class="tkyakuzai-mv__visual">
+          <div class="tkyakuzai-mv__slides">
+          <img class="tkyakuzai-photo-img tkyakuzai-photo-img--tall tkyakuzai-is-active" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-1e.jpg" alt="高井病院 薬剤部の様子（写真1）" width="800" height="1000" fetchpriority="high">
+          <img class="tkyakuzai-photo-img tkyakuzai-photo-img--tall" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-2e.jpg" alt="高井病院 薬剤部の様子（写真2）" width="800" height="1000" loading="lazy">
+          <img class="tkyakuzai-photo-img tkyakuzai-photo-img--tall" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-3e.jpg" alt="高井病院 薬剤部の様子（写真3）" width="800" height="1000" loading="lazy">
+          <img class="tkyakuzai-photo-img tkyakuzai-photo-img--tall" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-4e.jpg" alt="高井病院 薬剤部の様子（写真4）" width="800" height="1000" loading="lazy">
+          </div>
+          <p class="tkyakuzai-mv__badge">各病棟に担当薬剤師</p>
+        </div>
+        <!-- ▼ 写真の切り替えボタン（中身は JavaScript が作る） -->
+        <div class="tkyakuzai-mv__controls tkyakuzai-js-mv-controls"></div>
       </div>
 
     </div>
@@ -275,8 +285,8 @@
         <p>PET検査（がんなどを画像で調べる検査）で使う薬「18F-FDG」の品質試験を、薬剤部が担当しています。</p>
         <p>製造日ごとに8つの項目を確認します。</p>
       </div>
-      <!-- ★写真差し替え：FDG品質試験の様子の実写（横長 4:3） -->
-      <div class="tkyakuzai-photo">写真：FDG品質試験の様子<br>（実写を差し替え）</div>
+      <!-- ▼ 写真（cut-5e） -->
+      <img class="tkyakuzai-photo-img" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-5e.jpg" alt="FDG品質試験を行う薬剤師" width="1200" height="900" loading="lazy">
     </article>
 
     <!-- ▼ そのほかの特徴（1行 = 1つの特徴） -->
@@ -317,6 +327,8 @@
       <p class="tkyakuzai-head__eyebrow">SCHEDULE</p>
       <h2 class="tkyakuzai-head__title" id="tkyakuzai-schedule-title">ある日の、<span class="tkyakuzai-mark">1日</span>。</h2>
       <p class="tkyakuzai-head__lead">薬剤師の1日の例です。内容は病院に確認中のため、ひな形として載せています。</p>
+      <!-- ▼ 写真（cut-6e） -->
+      <img class="tkyakuzai-photo-img tkyakuzai-schedule__photo" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-6e.jpg" alt="高井病院 薬剤部の様子" width="1200" height="900" loading="lazy">
     </div>
 
     <!-- ▼ 時間割 -->
@@ -348,10 +360,8 @@
 
     <div class="tkyakuzai-voice__list">
       <!-- ▼ 先輩 1（新卒入職）。取材した内容で【要確認】を差し替え -->
-      <!-- ★要確認：病院から先輩の写真・入職年・名前・回答を受け取ったら差し替え -->
+      <!-- ★要確認：病院から先輩の入職年・名前・回答を受け取ったら差し替え -->
       <article class="tkyakuzai-voice__item">
-        <!-- ★写真差し替え：先輩薬剤師（新卒入職）の顔写真（正方形 1:1。丸く切り抜いて表示） -->
-        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真<br>（実写を差し替え）</div>
         <div>
           <p class="tkyakuzai-voice__meta"><span class="tkyakuzai-todo">【要確認：入職年（新卒入職）】</span></p>
           <h3 class="tkyakuzai-voice__name"><span class="tkyakuzai-todo">【要確認：お名前（イニシャル可）】</span></h3>
@@ -369,10 +379,8 @@
       </article>
 
       <!-- ▼ 先輩 2（中途入職）。取材した内容で【要確認】を差し替え -->
-      <!-- ★要確認：病院から先輩の写真・入職年・名前・回答を受け取ったら差し替え -->
+      <!-- ★要確認：病院から先輩の入職年・名前・回答を受け取ったら差し替え -->
       <article class="tkyakuzai-voice__item">
-        <!-- ★写真差し替え：先輩薬剤師（中途入職）の顔写真（正方形 1:1。丸く切り抜いて表示） -->
-        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真<br>（実写を差し替え）</div>
         <div>
           <p class="tkyakuzai-voice__meta"><span class="tkyakuzai-todo">【要確認：入職年（中途入職）】</span></p>
           <h3 class="tkyakuzai-voice__name"><span class="tkyakuzai-todo">【要確認：お名前（イニシャル可）】</span></h3>

@@ -187,7 +187,14 @@ body:has(.tkyakuzai-site) .site-body-container.container {
   padding: var(--tkyakuzai-sp-2);
 }
 .tkyakuzai-site .tkyakuzai-photo--tall { aspect-ratio: 4 / 5; }
-.tkyakuzai-site .tkyakuzai-photo--square { aspect-ratio: 1; border-radius: 50%; font-size: var(--tkyakuzai-fs-xs); line-height: 1.5; }
+
+/* 実写の写真（枠の形に切り抜いて表示。読み込み前はグレー） */
+.tkyakuzai-site .tkyakuzai-photo-img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--tkyakuzai-radius-l);
+  background: var(--tkyakuzai-c-photo);
+}
+.tkyakuzai-site .tkyakuzai-photo-img--tall { aspect-ratio: 4 / 5; }
 
 /* ボタン */
 .tkyakuzai-site .tkyakuzai-btn {
@@ -347,6 +354,35 @@ body:has(.tkyakuzai-site) .site-body-container.container {
   content: ""; position: absolute; inset: 18px 0 0 18px; z-index: -1;
   background: var(--tkyakuzai-c-mint); border-radius: var(--tkyakuzai-radius-l);
 }
+/* 写真の切り替え：重ねた写真が、ふわっと傾きながら入れ替わる */
+.tkyakuzai-site .tkyakuzai-mv__slides { display: grid; }
+.tkyakuzai-site .tkyakuzai-mv__slides > img {
+  grid-area: 1 / 1;
+  opacity: 0; transform: scale(.94) rotate(-3deg);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.34, 1.56, .64, 1);
+}
+.tkyakuzai-site .tkyakuzai-mv__slides > img:nth-child(even) { transform: scale(.94) rotate(3deg); }
+.tkyakuzai-site .tkyakuzai-mv__slides > img.tkyakuzai-is-active { opacity: 1; transform: none; }
+
+/* 切り替えボタン（丸い点。いま表示中の写真は横長のコーラル） */
+.tkyakuzai-site .tkyakuzai-mv__controls { display: flex; justify-content: center; align-items: center; margin-top: var(--tkyakuzai-sp-2); }
+.tkyakuzai-site .tkyakuzai-mv__controls:empty { display: none; }
+.tkyakuzai-site .tkyakuzai-mv__controls button {
+  appearance: none; display: grid; place-items: center;
+  width: 44px; height: 44px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: none;
+  color: var(--tkyakuzai-c-brand-text); cursor: pointer;
+}
+.tkyakuzai-site .tkyakuzai-mv__dot::before {
+  content: ""; display: block; width: 12px; height: 12px; border-radius: 999px;
+  border: 2px solid var(--tkyakuzai-c-brand);
+  transition: width .3s ease, background-color .3s ease, border-color .3s ease;
+}
+.tkyakuzai-site .tkyakuzai-mv__dot[aria-current="true"]::before { width: 28px; background: var(--tkyakuzai-c-accent-text); border-color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-mv__pause { margin-left: 4px; }
+.tkyakuzai-site .tkyakuzai-mv__pause svg { width: 20px; height: 20px; fill: currentColor; }
+.tkyakuzai-site .tkyakuzai-mv__controls button:focus-visible { outline: 3px solid var(--tkyakuzai-c-accent-text); outline-offset: -3px; }
+
 .tkyakuzai-site .tkyakuzai-mv__badge {
   position: absolute; left: -6px; bottom: 28px;
   padding: 8px 16px; border-radius: 999px;
@@ -447,6 +483,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 /* =========================================================
    05 1日の流れ（点線でつないだ時間割）
    ========================================================= */
+.tkyakuzai-site .tkyakuzai-schedule__photo { margin-top: var(--tkyakuzai-sp-4); }
 .tkyakuzai-site .tkyakuzai-schedule__list { position: relative; }
 .tkyakuzai-site .tkyakuzai-schedule__list::before {
   content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px;
@@ -466,11 +503,9 @@ body:has(.tkyakuzai-site) .site-body-container.container {
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-voice__list { display: grid; gap: var(--tkyakuzai-sp-4); }
 .tkyakuzai-site .tkyakuzai-voice__item {
-  display: grid; grid-template-columns: 88px 1fr; gap: var(--tkyakuzai-sp-2) var(--tkyakuzai-sp-3); align-items: center;
+  display: grid; gap: var(--tkyakuzai-sp-2);
   padding: var(--tkyakuzai-sp-3); border-radius: var(--tkyakuzai-radius-l); background: var(--tkyakuzai-c-paper);
 }
-.tkyakuzai-site .tkyakuzai-voice__item .tkyakuzai-photo { padding: 6px; }
-.tkyakuzai-site .tkyakuzai-voice__qa { grid-column: 1 / -1; }
 .tkyakuzai-site .tkyakuzai-voice__meta { font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); }
 .tkyakuzai-site .tkyakuzai-voice__name { font-size: var(--tkyakuzai-fs-l); }
 .tkyakuzai-site .tkyakuzai-voice__qa dt { margin-top: var(--tkyakuzai-sp-2); font-weight: 700; color: var(--tkyakuzai-c-brand-text); }
@@ -687,6 +722,8 @@ body:has(.tkyakuzai-site) .site-body-container.container {
   .tkyakuzai-site .tkyakuzai-faq__q::after,
   .tkyakuzai-site .tkyakuzai-menu__bars span,
   .tkyakuzai-site .tkyakuzai-menu__bars::before,
-  .tkyakuzai-site .tkyakuzai-menu__bars::after { transition: none; }
+  .tkyakuzai-site .tkyakuzai-menu__bars::after,
+  .tkyakuzai-site .tkyakuzai-mv__slides > img,
+  .tkyakuzai-site .tkyakuzai-mv__dot::before { transition: none; }
   .tkyakuzai-site .tkyakuzai-btn:hover { transform: none; }
 }
