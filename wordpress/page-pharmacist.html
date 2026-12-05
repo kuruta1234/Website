@@ -1,8 +1,11 @@
 <!--
   高井病院 薬剤師採用サイト（固定ページ：pharmacist）
   ・このファイルの中身を、固定ページの「カスタムHTML」ブロックに1つで貼り付けます。
-  ・CSS と JavaScript は子テーマの functions.php から読み込みます（wordpress/functions-snippet.php）。
+  ・CSS と JavaScript は、同じブロックの CSS タブ・JavaScript タブに貼るか、子テーマの functions.php から読み込みます。
+  ・いちばん伝えたいこと：薬だけでなく、患者さま・多職種・地域との「人との関わり」を大切にしていること
+    （令和8年 病院見学会スライドの内容をもとに構成）
   ・【要確認】の場所は、公開前にすべて差し替えます（grep -rn "要確認" wordpress/ で探せます）。
+  ・グレーの写真枠は「★写真差し替え」で探せます。見学会スライドの何枚目の写真を入れるかを書いています。
 -->
 <div class="tkyakuzai-site" id="tkyakuzai-top">
 
@@ -25,14 +28,15 @@
       </span>
     </a>
 
-    <!-- ▼ PC 用メニュー（1024px 以上で表示） -->
+    <!-- ▼ PC 用メニュー（1024px 以上で表示。数が多いと入りきらないので7つまで） -->
     <nav class="tkyakuzai-gnav" aria-label="ページ内メニュー">
-        <a href="#tkyakuzai-work">仕事内容</a>
-        <a href="#tkyakuzai-feature">ここにしかない仕事</a>
-        <a href="#tkyakuzai-education">教育・資格</a>
-        <a href="#tkyakuzai-recruit">募集要項</a>
-        <a href="#tkyakuzai-faq">よくある質問</a>
-        <a href="#tkyakuzai-access">アクセス</a>
+      <a href="#tkyakuzai-team">チーム医療</a>
+      <a href="#tkyakuzai-work">仕事内容</a>
+      <a href="#tkyakuzai-schedule">1日の流れ</a>
+      <a href="#tkyakuzai-growth">成長・教育</a>
+      <a href="#tkyakuzai-recruit">募集要項</a>
+      <a href="#tkyakuzai-faq">よくある質問</a>
+      <a href="#tkyakuzai-access">アクセス</a>
       <a class="tkyakuzai-btn tkyakuzai-btn--primary" href="#tkyakuzai-entry">見学を申し込む</a>
     </nav>
 
@@ -40,14 +44,17 @@
     <details class="tkyakuzai-menu tkyakuzai-js-menu">
       <summary aria-label="メニュー"><span class="tkyakuzai-menu__bars"><span></span></span>メニュー</summary>
       <nav class="tkyakuzai-menu__panel" aria-label="ページ内メニュー（スマホ）">
-          <a href="#tkyakuzai-work">仕事内容</a>
-          <a href="#tkyakuzai-feature">ここにしかない仕事</a>
-          <a href="#tkyakuzai-schedule">1日の流れ</a>
-          <a href="#tkyakuzai-voice">先輩の声</a>
-          <a href="#tkyakuzai-education">教育・資格</a>
-          <a href="#tkyakuzai-recruit">募集要項</a>
-          <a href="#tkyakuzai-faq">よくある質問</a>
-          <a href="#tkyakuzai-access">アクセス</a>
+        <a href="#tkyakuzai-patient">患者さまのそばへ</a>
+        <a href="#tkyakuzai-team">チーム医療</a>
+        <a href="#tkyakuzai-community">地域とつながる</a>
+        <a href="#tkyakuzai-work">仕事内容</a>
+        <a href="#tkyakuzai-about">薬剤部のこと</a>
+        <a href="#tkyakuzai-schedule">1日の流れ</a>
+        <a href="#tkyakuzai-growth">成長・教育</a>
+        <a href="#tkyakuzai-voice">先輩の声</a>
+        <a href="#tkyakuzai-recruit">募集要項</a>
+        <a href="#tkyakuzai-faq">よくある質問</a>
+        <a href="#tkyakuzai-access">アクセス</a>
         <a class="tkyakuzai-btn tkyakuzai-btn--primary" href="#tkyakuzai-entry">見学を申し込む</a>
       </nav>
     </details>
@@ -60,7 +67,7 @@
 
 <!-- ==========================================================
      ■ 01 メインビジュアル（MV）
-     ページの最初に見える部分。コピーは h1、写真は右（スマホでは下）の枠を差し替え
+     ページの最初に見える部分。コピーは h1（見学会スライド1の言葉）。写真は右（スマホでは下）で順番に切り替わる
      ========================================================== -->
 <section class="tkyakuzai-mv">
   <div class="tkyakuzai-inner">
@@ -69,11 +76,11 @@
       <!-- ▼ コピーとボタン -->
       <div>
         <p class="tkyakuzai-mv__place">奈良県天理市　社会医療法人 高清会 高井病院 薬剤部</p>
-        <h1 class="tkyakuzai-mv__title">病棟に、<br><em>薬剤師</em>がいる。</h1>
-        <p class="tkyakuzai-mv__lead">高井病院では、各病棟に担当の薬剤師を配置しています。患者さまにとって有効かつ安全な薬物治療を、病棟と調剤室の両方から支えています。</p>
+        <h1 class="tkyakuzai-mv__title">薬剤師として、<br><em>患者さまのそば</em>で<br>働く。</h1>
+        <p class="tkyakuzai-mv__lead">薬の専門性で、一人ひとりの人生に寄り添う医療を。高井病院の薬剤師は、患者さまと話し、医師や看護師など多くの職種と一緒に、治療を考えています。</p>
         <div class="tkyakuzai-btn-row">
           <a class="tkyakuzai-btn tkyakuzai-btn--primary" href="#tkyakuzai-entry">見学を申し込む<svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          <a class="tkyakuzai-btn tkyakuzai-btn--secondary" href="#tkyakuzai-work">仕事内容を見る<svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="tkyakuzai-btn tkyakuzai-btn--secondary" href="#tkyakuzai-patient">働き方を見る<svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
       </div>
 
@@ -100,14 +107,17 @@
 
     <!-- ▼ ページ内の目次 -->
     <nav class="tkyakuzai-mv__toc" aria-label="このページの内容">
-        <a href="#tkyakuzai-work">仕事内容</a>
-        <a href="#tkyakuzai-feature">ここにしかない仕事</a>
-        <a href="#tkyakuzai-schedule">1日の流れ</a>
-        <a href="#tkyakuzai-voice">先輩の声</a>
-        <a href="#tkyakuzai-education">教育・資格</a>
-        <a href="#tkyakuzai-recruit">募集要項</a>
-        <a href="#tkyakuzai-faq">よくある質問</a>
-        <a href="#tkyakuzai-access">アクセス</a>
+      <a href="#tkyakuzai-patient">患者さまのそばへ</a>
+      <a href="#tkyakuzai-team">チーム医療</a>
+      <a href="#tkyakuzai-community">地域とつながる</a>
+      <a href="#tkyakuzai-work">仕事内容</a>
+      <a href="#tkyakuzai-about">薬剤部のこと</a>
+      <a href="#tkyakuzai-schedule">1日の流れ</a>
+      <a href="#tkyakuzai-growth">成長・教育</a>
+      <a href="#tkyakuzai-voice">先輩の声</a>
+      <a href="#tkyakuzai-recruit">募集要項</a>
+      <a href="#tkyakuzai-faq">よくある質問</a>
+      <a href="#tkyakuzai-access">アクセス</a>
     </nav>
   </div>
 </section>
@@ -115,50 +125,222 @@
 
 
 <!-- ==========================================================
-     ■ 02 数字で見る薬剤部（NUMBERS）
-     確認済みの数字だけを載せる。1つの数字 = 1つの <div class="tkyakuzai-numbers__item">
+     ■ 02 患者さまのそばへ（PATIENT）
+     いちばん伝えたいこと①：早くから病棟へ出て、患者さまと話す。見学会スライド5・6の内容
      ========================================================== -->
-<section class="tkyakuzai-numbers tkyakuzai-section tkyakuzai-section--mint tkyakuzai-wave" aria-labelledby="tkyakuzai-numbers-title">
+<section class="tkyakuzai-patient tkyakuzai-section tkyakuzai-section--mint tkyakuzai-wave" id="tkyakuzai-patient" aria-labelledby="tkyakuzai-patient-title">
   <div class="tkyakuzai-inner">
-    <!-- ▼ 見出し -->
-    <div class="tkyakuzai-head">
-      <p class="tkyakuzai-head__eyebrow">NUMBERS</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-numbers-title">数字で見る、<span class="tkyakuzai-mark">高井病院</span>。</h2>
+
+    <!-- ▼ 早くから病棟へ（文章＋写真） -->
+    <div class="tkyakuzai-story">
+      <div class="tkyakuzai-story__body">
+        <div class="tkyakuzai-head">
+          <p class="tkyakuzai-head__eyebrow">PATIENT</p>
+          <h2 class="tkyakuzai-head__title" id="tkyakuzai-patient-title">早くから、<br><span class="tkyakuzai-mark">患者さまのそば</span>へ。</h2>
+          <p class="tkyakuzai-head__lead">入職後の早い段階から、病棟へ。実際の患者さまと関わりながら、薬物療法を支えます。各病棟には、担当の薬剤師がいます。</p>
+        </div>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド5「病棟で働く薬剤師」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：病棟で働く薬剤師<br>（見学会スライド5の写真）</div>
+      </div>
     </div>
 
-    <!-- ▼ 数字の一覧（薬剤師の人数は確認が取れるまで載せない） -->
-    <dl class="tkyakuzai-numbers__list">
-      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">病床数</dt><dd class="tkyakuzai-numbers__value">376<small>床</small></dd><dd class="tkyakuzai-numbers__desc">一般270床／回復期リハビリテーション52床／地域包括ケア54床</dd></div>
-      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">診療科</dt><dd class="tkyakuzai-numbers__value">23<small>科</small></dd><dd class="tkyakuzai-numbers__desc">常勤職員は610名です。</dd></div>
-      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">病院薬学認定薬剤師</dt><dd class="tkyakuzai-numbers__value">7<small>名</small></dd><dd class="tkyakuzai-numbers__desc">ほかの認定資格は「教育・資格」で紹介しています。</dd></div>
-      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">PET検査薬の品質試験</dt><dd class="tkyakuzai-numbers__value">8<small>項目</small></dd><dd class="tkyakuzai-numbers__desc">製造日ごとに、薬剤部が確認します。</dd></div>
-      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">薬学部の実務実習</dt><dd class="tkyakuzai-numbers__value">11<small>週間</small></dd><dd class="tkyakuzai-numbers__desc">独自のカリキュラムで行います。</dd></div>
-      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">救急・時間外</dt><dd class="tkyakuzai-numbers__value">24<small>時間</small></dd><dd class="tkyakuzai-numbers__desc">救急・時間外の患者さまを受け入れています。</dd></div>
-    </dl>
+    <!-- ▼ 患者さまと話す（吹き出し＋チェックリスト＋写真） -->
+    <div class="tkyakuzai-story tkyakuzai-story--reverse">
+      <div class="tkyakuzai-story__body tkyakuzai-stack">
+        <p class="tkyakuzai-story__label">患者さまと話す</p>
+        <p class="tkyakuzai-bubble">「この薬、なぜ<br>飲むんですか？」</p>
+        <h3 class="tkyakuzai-story__title">その疑問に、向き合う。</h3>
+        <p>病棟では、患者さまと直接話しながら、一人ひとりに合わせて薬の説明をします。</p>
+        <ul class="tkyakuzai-checks">
+          <li>服薬状況の確認</li>
+          <li>副作用のチェック</li>
+          <li>わかりやすい薬の説明</li>
+          <li>患者さまの不安への対応</li>
+        </ul>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド6「カルテを手に患者さまのもとへ向かう薬剤師」の写真（縦長 4:5） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--tall">写真：カルテを手に患者さまのもとへ向かう薬剤師<br>（見学会スライド6の写真）</div>
+      </div>
+    </div>
+
   </div>
 </section>
-<!-- ■ 02 数字で見る薬剤部 ここまで ============================== -->
+<!-- ■ 02 患者さまのそばへ ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 03 仕事内容（WORK）
-     薬剤部の業務を6つ紹介（開閉式）。文章を直すときは各業務の「何をするか」「やりがい」の <p> を編集
+     ■ 03 チーム医療（TEAM）
+     いちばん伝えたいこと②：多職種と一緒に考える。医師にも意見を伝えられる。見学会スライド7・8の内容
+     ========================================================== -->
+<section class="tkyakuzai-team tkyakuzai-section" id="tkyakuzai-team" aria-labelledby="tkyakuzai-team-title">
+  <div class="tkyakuzai-inner">
+
+    <!-- ▼ 見出し -->
+    <div class="tkyakuzai-head">
+      <p class="tkyakuzai-head__eyebrow">TEAM</p>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-team-title">ひとりで、<br><span class="tkyakuzai-mark">治療する</span>わけじゃない。</h2>
+    </div>
+
+    <!-- ▼ 多職種で考える（文章＋写真2枚） -->
+    <div class="tkyakuzai-story">
+      <div class="tkyakuzai-story__body tkyakuzai-stack">
+        <p class="tkyakuzai-story__label">多職種との連携</p>
+        <h3 class="tkyakuzai-story__title">職種の壁をつくらず、<br>みんなで患者さまを考える。</h3>
+        <p>医師・看護師・リハビリ・管理栄養士など、さまざまな職種と情報を共有しながら、より良い医療を目指します。</p>
+        <ul class="tkyakuzai-tags" aria-label="一緒に働く職種の例">
+          <li>医師</li><li>看護師</li><li>リハビリ</li><li>管理栄養士</li><li>薬剤師</li>
+        </ul>
+      </div>
+      <div class="tkyakuzai-story__media tkyakuzai-photo-pair">
+        <!-- ★写真差し替え：見学会スライド7「多職種で話し合う様子（1枚目）」の写真（正方形 1:1） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真：多職種で話し合う様子（1枚目）<br>（見学会スライド7の写真）</div>
+        <!-- ★写真差し替え：見学会スライド7「多職種で話し合う様子（2枚目）」の写真（正方形 1:1） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真：多職種で話し合う様子（2枚目）<br>（見学会スライド7の写真）</div>
+      </div>
+    </div>
+
+    <!-- ▼ 医師にも意見を伝えられる（文章＋写真） -->
+    <div class="tkyakuzai-story tkyakuzai-story--reverse">
+      <div class="tkyakuzai-story__body tkyakuzai-stack">
+        <p class="tkyakuzai-story__label">薬剤師の意見が、治療につながる</p>
+        <h3 class="tkyakuzai-story__title">医師にも、<br>ちゃんと意見を伝えられる。</h3>
+        <p>医師と近い距離でコミュニケーションがとれます。治療についての意見や疑問も、気軽に相談できます。</p>
+        <!-- ▼ 具体例（確認済みの業務だけ） -->
+        <div class="tkyakuzai-memo">
+          <p class="tkyakuzai-memo__title">たとえば</p>
+          <ul class="tkyakuzai-list">
+            <li>TDM（薬の血中濃度をもとに投与量を調整する方法）では、血中濃度をシミュレーションし、医師に投与量を提案します。</li>
+            <li>NST（栄養サポートチーム）の活動にも、薬剤師が加わっています。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド8「医師と薬剤師が画面を見ながら相談する様子」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：医師と薬剤師が画面を見ながら相談する様子<br>（見学会スライド8の写真）</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ■ 03 チーム医療 ここまで ============================== -->
+
+
+<!-- ==========================================================
+     ■ 04 地域とつながる（COMMUNITY）
+     いちばん伝えたいこと③：退院後の生活まで考える。見学会スライド13の内容と、地域の薬局との連携
+     ========================================================== -->
+<section class="tkyakuzai-community tkyakuzai-section tkyakuzai-section--cream tkyakuzai-wave" id="tkyakuzai-community" aria-labelledby="tkyakuzai-community-title">
+  <div class="tkyakuzai-inner">
+
+    <!-- ▼ 地域の中で働く（文章＋写真2枚） -->
+    <div class="tkyakuzai-story">
+      <div class="tkyakuzai-story__body">
+        <div class="tkyakuzai-head">
+          <p class="tkyakuzai-head__eyebrow">COMMUNITY</p>
+          <h2 class="tkyakuzai-head__title" id="tkyakuzai-community-title">患者さまの<br><span class="tkyakuzai-mark">「その先」</span>まで考える。</h2>
+          <p class="tkyakuzai-head__lead">地域に根付いた病院だから、急性期の治療だけでなく、退院後の生活や地域とのつながりも見据えた医療を支えています。</p>
+        </div>
+      </div>
+      <div class="tkyakuzai-story__media tkyakuzai-photo-pair">
+        <!-- ★写真差し替え：見学会スライド13「地域での活動の様子（上の写真）」の写真（正方形 1:1） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真：地域での活動の様子（上の写真）<br>（見学会スライド13の写真）</div>
+        <!-- ★写真差し替え：見学会スライド13「地域での活動の様子（下の写真）」の写真（正方形 1:1） -->
+        <div class="tkyakuzai-photo tkyakuzai-photo--square">写真：地域での活動の様子（下の写真）<br>（見学会スライド13の写真）</div>
+      </div>
+    </div>
+
+    <!-- ▼ 地域の薬局との連携（確認済みの取り組みだけ） -->
+    <div class="tkyakuzai-feature__rows">
+      <article class="tkyakuzai-feature__row">
+        <p class="tkyakuzai-feature__row-label">地域の薬局との連携</p>
+        <h3 class="tkyakuzai-feature__row-title">退院後も、<br>薬局と一緒に支える。</h3>
+        <div class="tkyakuzai-feature__row-body">
+          <ul class="tkyakuzai-list">
+            <li>連携充実加算を、2020年4月から算定しています。</li>
+            <li>レジメン（抗がん剤の投与計画）を審査する委員会があります。</li>
+            <li>疑義照会簡素化プロトコールを運用しています。疑義照会とは、薬局が処方内容を医師に確認することです。</li>
+            <li>トレーシングレポート（薬局から病院へ患者さまの情報を伝える報告書）を受け付けています。種類は一般、ポリファーマシー、オンコロジー、DMの4つです。</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+<!-- ■ 04 地域とつながる ここまで ============================== -->
+
+
+<!-- ==========================================================
+     ■ 05 仕事内容（WORK）
+     見学会スライド2・4の内容＋業務のくわしい説明（開閉式）＋FDG品質試験
      ========================================================== -->
 <section class="tkyakuzai-work tkyakuzai-section" id="tkyakuzai-work" aria-labelledby="tkyakuzai-work-title">
   <div class="tkyakuzai-inner">
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
       <p class="tkyakuzai-head__eyebrow">WORK</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-work-title">薬剤師の<span class="tkyakuzai-mark">仕事</span>。</h2>
-      <p class="tkyakuzai-head__lead">「患者様にとって有効かつ安全な薬物治療をサポートいたします。」これが薬剤部のメッセージです。項目を押すと、くわしい内容が開きます。</p>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-work-title">病院薬剤師になったら、<br><span class="tkyakuzai-mark">何がしたい？</span></h2>
+      <p class="tkyakuzai-head__lead">こんな想いを、ここで実現できます。</p>
     </div>
 
-    <!-- ▼ 業務の一覧（1つの <details> = 1業務） -->
+    <!-- ▼ やりたいこと（1枚 = 1つ。写真は見学会スライド2） -->
+    <ul class="tkyakuzai-wish">
+      <li class="tkyakuzai-wish__item">
+        <!-- ★写真差し替え：見学会スライド2「調剤業務」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：調剤業務<br>（見学会スライド2の写真）</div>
+        <p class="tkyakuzai-wish__label">調剤業務</p>
+      </li>
+      <li class="tkyakuzai-wish__item">
+        <!-- ★写真差し替え：見学会スライド2「チーム医療」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：チーム医療<br>（見学会スライド2の写真）</div>
+        <p class="tkyakuzai-wish__label">チーム医療</p>
+      </li>
+      <li class="tkyakuzai-wish__item">
+        <!-- ★写真差し替え：見学会スライド2「抗がん剤調製」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：抗がん剤調製<br>（見学会スライド2の写真）</div>
+        <p class="tkyakuzai-wish__label">抗がん剤調製</p>
+      </li>
+      <li class="tkyakuzai-wish__item">
+        <!-- ★写真差し替え：見学会スライド2「服薬指導」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：服薬指導<br>（見学会スライド2の写真）</div>
+        <p class="tkyakuzai-wish__label">服薬指導</p>
+      </li>
+      <li class="tkyakuzai-wish__item">
+        <!-- ★写真差し替え：見学会スライド2「認定・専門薬剤師」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：認定・専門薬剤師<br>（見学会スライド2の写真）</div>
+        <p class="tkyakuzai-wish__label">認定・専門薬剤師</p>
+      </li>
+    </ul>
+
+    <!-- ▼ 薬をつくり、届ける（見学会スライド4） -->
+    <h3 class="tkyakuzai-subtitle tkyakuzai-work__subtitle">薬をつくり、届ける。</h3>
+    <div class="tkyakuzai-make">
+      <article class="tkyakuzai-make__item">
+        <!-- ★写真差し替え：見学会スライド4「調剤・監査」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：調剤・監査<br>（見学会スライド4の写真）</div>
+        <h4 class="tkyakuzai-make__title">調剤・監査</h4>
+        <p>内服薬・外用薬の調剤と、監査を行います。</p>
+      </article>
+      <article class="tkyakuzai-make__item">
+        <!-- ★写真差し替え：見学会スライド4「無菌環境での注射薬の調製」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：無菌環境での注射薬の調製<br>（見学会スライド4の写真）</div>
+        <h4 class="tkyakuzai-make__title">注射薬の調製</h4>
+        <p>無菌環境で、注射薬の調製を行います。</p>
+      </article>
+    </div>
+
+    <!-- ▼ 業務をくわしく（開閉式。1つの <details> = 1業務） -->
+    <h3 class="tkyakuzai-subtitle tkyakuzai-work__subtitle">業務を、くわしく。</h3>
+    <p class="tkyakuzai-work__note">「患者様にとって有効かつ安全な薬物治療をサポートいたします。」これが薬剤部のメッセージです。項目を押すと、くわしい内容が開きます。</p>
+
     <div class="tkyakuzai-work__list">
       <!-- ▼ 業務 1：病棟薬剤業務・薬剤管理指導（「何をするか」「やりがい」の <p> を編集） -->
       <details class="tkyakuzai-job">
         <summary>
-          <h3 class="tkyakuzai-job__title">病棟薬剤業務・薬剤管理指導<span class="tkyakuzai-job__summary">各病棟に担当の薬剤師がいます</span></h3>
+          <h4 class="tkyakuzai-job__title">病棟薬剤業務・薬剤管理指導<span class="tkyakuzai-job__summary">各病棟に担当の薬剤師がいます</span></h4>
         </summary>
         <div class="tkyakuzai-job__body">
           <div>
@@ -175,7 +357,7 @@
       <!-- ▼ 業務 2：注射薬調剤（「何をするか」「やりがい」の <p> を編集） -->
       <details class="tkyakuzai-job">
         <summary>
-          <h3 class="tkyakuzai-job__title">注射薬調剤<span class="tkyakuzai-job__summary">1日分ずつ、患者さまごとにセット</span></h3>
+          <h4 class="tkyakuzai-job__title">注射薬調剤<span class="tkyakuzai-job__summary">1日分ずつ、患者さまごとにセット</span></h4>
         </summary>
         <div class="tkyakuzai-job__body">
           <div>
@@ -192,7 +374,7 @@
       <!-- ▼ 業務 3：抗がん剤の無菌調製（「何をするか」「やりがい」の <p> を編集） -->
       <details class="tkyakuzai-job">
         <summary>
-          <h3 class="tkyakuzai-job__title">抗がん剤の無菌調製<span class="tkyakuzai-job__summary">外来化学療法室・安全キャビネット</span></h3>
+          <h4 class="tkyakuzai-job__title">抗がん剤の無菌調製<span class="tkyakuzai-job__summary">外来化学療法室・安全キャビネット</span></h4>
         </summary>
         <div class="tkyakuzai-job__body">
           <div>
@@ -209,7 +391,7 @@
       <!-- ▼ 業務 4：TDM（薬物血中濃度モニタリング）（「何をするか」「やりがい」の <p> を編集） -->
       <details class="tkyakuzai-job">
         <summary>
-          <h3 class="tkyakuzai-job__title">TDM（薬物血中濃度モニタリング）<span class="tkyakuzai-job__summary">血中濃度から投与量を提案</span></h3>
+          <h4 class="tkyakuzai-job__title">TDM（薬物血中濃度モニタリング）<span class="tkyakuzai-job__summary">血中濃度から投与量を提案</span></h4>
         </summary>
         <div class="tkyakuzai-job__body">
           <div>
@@ -226,7 +408,7 @@
       <!-- ▼ 業務 5：内服薬調剤・院外処方箋の監査（「何をするか」「やりがい」の <p> を編集） -->
       <details class="tkyakuzai-job">
         <summary>
-          <h3 class="tkyakuzai-job__title">内服薬調剤・院外処方箋の監査<span class="tkyakuzai-job__summary">院外処方箋も全件を監査</span></h3>
+          <h4 class="tkyakuzai-job__title">内服薬調剤・院外処方箋の監査<span class="tkyakuzai-job__summary">院外処方箋も全件を監査</span></h4>
         </summary>
         <div class="tkyakuzai-job__body">
           <div>
@@ -245,7 +427,7 @@
       <!-- ▼ 業務 6：院内特殊製剤・持参薬管理・医薬品管理（「何をするか」「やりがい」の <p> を編集） -->
       <details class="tkyakuzai-job">
         <summary>
-          <h3 class="tkyakuzai-job__title">院内特殊製剤・持参薬管理・医薬品管理<span class="tkyakuzai-job__summary">病院全体の薬を管理</span></h3>
+          <h4 class="tkyakuzai-job__title">院内特殊製剤・持参薬管理・医薬品管理<span class="tkyakuzai-job__summary">病院全体の薬を管理</span></h4>
         </summary>
         <div class="tkyakuzai-job__body">
           <div>
@@ -259,95 +441,245 @@
         </div>
       </details>
     </div>
-  </div>
-</section>
-<!-- ■ 03 仕事内容 ここまで ============================== -->
 
-
-<!-- ==========================================================
-     ■ 04 ここにしかない仕事（FEATURE）
-     FDG品質試験（大きく）と、陽子線治療・PETのある環境、地域の薬局との連携
-     ========================================================== -->
-<section class="tkyakuzai-feature tkyakuzai-section tkyakuzai-section--cream tkyakuzai-wave" id="tkyakuzai-feature" aria-labelledby="tkyakuzai-feature-title">
-  <div class="tkyakuzai-inner">
-    <!-- ▼ 見出し -->
-    <div class="tkyakuzai-head">
-      <p class="tkyakuzai-head__eyebrow">FEATURE</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-feature-title">ここで出会える<span class="tkyakuzai-mark">仕事</span>。</h2>
-      <p class="tkyakuzai-head__lead">病院薬剤師としては珍しい業務や、専門的な治療に関わる仕事があります。</p>
-    </div>
-
-    <!-- ▼ FDG 品質試験（いちばんの強み） -->
+    <!-- ▼ 高井病院ならではの仕事（FDG品質試験） -->
+    <h3 class="tkyakuzai-subtitle tkyakuzai-work__subtitle">高井病院ならではの仕事。</h3>
     <article class="tkyakuzai-feature__main">
       <div class="tkyakuzai-stack">
         <p class="tkyakuzai-feature__tag">PET検査薬の品質試験</p>
-        <h3 class="tkyakuzai-feature__title">FDGの品質を、<br>薬剤師が確かめる。</h3>
+        <h4 class="tkyakuzai-feature__title">FDGの品質を、<br>薬剤師が確かめる。</h4>
         <p class="tkyakuzai-feature__num">8<small>項目</small></p>
-        <p>PET検査（がんなどを画像で調べる検査）で使う薬「18F-FDG」の品質試験を、薬剤部が担当しています。</p>
-        <p>製造日ごとに8つの項目を確認します。</p>
+        <p>PET検査（がんなどを画像で調べる検査）で使う薬「18F-FDG」の品質試験を、薬剤部が担当しています。製造日ごとに8つの項目を確認します。</p>
+        <p>高井病院には、陽子線治療センター、心臓血管センター、PETがんドック、外来化学療法室もあります。</p>
       </div>
       <!-- ▼ 写真（cut-8e） -->
       <img class="tkyakuzai-photo-img" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-8e.jpg" alt="FDG品質試験を行う薬剤師" width="1200" height="900" loading="lazy">
     </article>
-
-    <!-- ▼ そのほかの特徴（1行 = 1つの特徴） -->
-    <div class="tkyakuzai-feature__rows">
-      <article class="tkyakuzai-feature__row">
-        <p class="tkyakuzai-feature__row-label">病院の環境</p>
-        <h3 class="tkyakuzai-feature__row-title">陽子線治療とPETがある病院。</h3>
-        <div class="tkyakuzai-feature__row-body">
-          <p>高井病院には、陽子線治療センター、心臓血管センター、PETがんドック、外来化学療法室があります。専門的な治療を受ける患者さまの薬物治療に、薬剤師として関わります。</p>
-        </div>
-      </article>
-      <article class="tkyakuzai-feature__row">
-        <p class="tkyakuzai-feature__row-label">地域の薬局との連携</p>
-        <h3 class="tkyakuzai-feature__row-title">退院後も、薬局と一緒に支える。</h3>
-        <div class="tkyakuzai-feature__row-body">
-          <ul class="tkyakuzai-list">
-            <li>連携充実加算を、2020年4月から算定しています。</li>
-            <li>レジメン（抗がん剤の投与計画）を審査する委員会があります。</li>
-            <li>疑義照会簡素化プロトコールを運用しています。疑義照会とは、薬局が処方内容を医師に確認することです。</li>
-            <li>トレーシングレポート（薬局から病院へ患者さまの情報を伝える報告書）を受け付けています。種類は一般、ポリファーマシー、オンコロジー、DMの4つです。</li>
-          </ul>
-        </div>
-      </article>
-    </div>
   </div>
 </section>
-<!-- ■ 04 ここにしかない仕事 ここまで ============================== -->
+<!-- ■ 05 仕事内容 ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 05 1日の流れ（SCHEDULE）
-     ひな形のみ。1行 = 1つの時間帯。時刻と内容の【要確認】を差し替え
+     ■ 06 薬剤部のこと（ABOUT）
+     薬剤師12名の薬剤部と、病院の数字。見学会スライド3・9・14の内容
      ========================================================== -->
-<section class="tkyakuzai-schedule tkyakuzai-section" id="tkyakuzai-schedule" aria-labelledby="tkyakuzai-schedule-title">
-  <div class="tkyakuzai-inner tkyakuzai-split">
+<section class="tkyakuzai-about tkyakuzai-section tkyakuzai-section--peach tkyakuzai-wave" id="tkyakuzai-about" aria-labelledby="tkyakuzai-about-title">
+  <div class="tkyakuzai-inner">
     <!-- ▼ 見出し -->
     <div class="tkyakuzai-head">
-      <p class="tkyakuzai-head__eyebrow">SCHEDULE</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-schedule-title">ある日の、<span class="tkyakuzai-mark">1日</span>。</h2>
-      <p class="tkyakuzai-head__lead">薬剤師の1日の例です。内容は病院に確認中のため、ひな形として載せています。</p>
+      <p class="tkyakuzai-head__eyebrow">ABOUT</p>
+      <h2 class="tkyakuzai-head__title" id="tkyakuzai-about-title">薬剤師<span class="tkyakuzai-mark">12名</span>、<br>だから<span class="tkyakuzai-nowrap">できることがある。</span></h2>
+    </div>
+
+    <!-- ▼ 少人数だからできること（写真＋3つのポイント） -->
+    <div class="tkyakuzai-split tkyakuzai-about__intro">
+      <div>
+        <!-- ★写真差し替え：見学会スライド9「薬剤部のみんな（集合写真）」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：薬剤部のみんな（集合写真）<br>（見学会スライド9の写真）</div>
+      </div>
+      <div>
+        <ol class="tkyakuzai-reasons">
+          <li>一人ひとりが、幅広い業務で活躍</li>
+          <li>早い段階から病棟へ。実践的に経験できる</li>
+          <li>相談しやすい、距離の近さ</li>
+        </ol>
+        <p class="tkyakuzai-about__honest">少人数だから、大変なこともあります。でもその分だけ、<strong>経験できることが多い、やりがいのある環境</strong>です。</p>
+      </div>
+    </div>
+
+    <!-- ▼ 数字で見る高井病院（確認済みの数字だけ。1つの数字 = 1つの <div class="tkyakuzai-numbers__item">） -->
+    <h3 class="tkyakuzai-subtitle tkyakuzai-about__subtitle">数字で見る、高井病院。</h3>
+    <dl class="tkyakuzai-numbers__list tkyakuzai-numbers__list--4">
+      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">薬剤師</dt><dd class="tkyakuzai-numbers__value">12<small>名</small></dd><dd class="tkyakuzai-numbers__desc">薬剤部の人数です。</dd></div>
+      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">病床数</dt><dd class="tkyakuzai-numbers__value">376<small>床</small></dd><dd class="tkyakuzai-numbers__desc">一般270床／回復期リハビリテーション52床／地域包括ケア54床</dd></div>
+      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">病棟</dt><dd class="tkyakuzai-numbers__value">7<small>病棟</small></dd><dd class="tkyakuzai-numbers__desc">各病棟に、担当の薬剤師がいます。</dd></div>
+      <div class="tkyakuzai-numbers__item"><dt class="tkyakuzai-numbers__label">診療科</dt><dd class="tkyakuzai-numbers__value">23<small>科</small></dd><dd class="tkyakuzai-numbers__desc">救急・時間外は24時間受け入れています。</dd></div>
+    </dl>
+    <p class="tkyakuzai-about__lead">脳血管外科、循環器科をはじめ、地域の急性期医療を支えています。</p>
+
+    <!-- ▼ ひとりじゃない（文章＋3つのアイコン＋写真。見学会スライド14） -->
+    <div class="tkyakuzai-story tkyakuzai-about__together">
+      <div class="tkyakuzai-story__body tkyakuzai-stack">
+        <h3 class="tkyakuzai-story__title">仕事は真剣に。<br>でも、<span class="tkyakuzai-mark">ひとりじゃない</span>。</h3>
+        <p>困ったときに、相談できる。やってみたいことに、挑戦できる。</p>
+        <ul class="tkyakuzai-points">
+          <li><span class="tkyakuzai-points__icon"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg></span>気軽に<br>相談できる</li>
+          <li><span class="tkyakuzai-points__icon"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M13.5 15a4.5 4.5 0 0 1 8 3"/></svg></span>支え合える<br>仲間がいる</li>
+          <li><span class="tkyakuzai-points__icon"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/><path d="M7 21h10"/></svg></span>挑戦できる<br>環境がある</li>
+        </ul>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド14「薬剤部のみんな（笑顔の集合写真）」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：薬剤部のみんな（笑顔の集合写真）<br>（見学会スライド14の写真）</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ■ 06 薬剤部のこと ここまで ============================== -->
+
+
+<!-- ==========================================================
+     ■ 07 1日の流れ（SCHEDULE）
+     見学会スライド10の3つの例。1行 = 1つの時間帯。例を増やすときは <article class="tkyakuzai-case"> を複製
+     ========================================================== -->
+<section class="tkyakuzai-schedule tkyakuzai-section tkyakuzai-section--mint tkyakuzai-wave" id="tkyakuzai-schedule" aria-labelledby="tkyakuzai-schedule-title">
+  <div class="tkyakuzai-inner">
+    <div class="tkyakuzai-split tkyakuzai-schedule__top">
+      <!-- ▼ 見出し -->
+      <div class="tkyakuzai-head">
+        <p class="tkyakuzai-head__eyebrow">SCHEDULE</p>
+        <h2 class="tkyakuzai-head__title" id="tkyakuzai-schedule-title">薬剤師の<span class="tkyakuzai-mark">1日</span>。</h2>
+        <p class="tkyakuzai-head__lead">担当や日によって、さまざまな働き方があります。3つの例を紹介します。</p>
+      </div>
       <!-- ▼ 写真（cut-9e） -->
       <img class="tkyakuzai-photo-img tkyakuzai-schedule__photo" src="https://takai-hp-plus.com/wp-content/uploads/2026/12/tkyakuzai-cut-9e.jpg" alt="高井病院 薬剤部の様子" width="1200" height="900" loading="lazy">
     </div>
 
-    <!-- ▼ 時間割 -->
-    <!-- ★要確認：病院から1日のスケジュールを受け取ったら差し替え -->
-    <ol class="tkyakuzai-schedule__list">
-      <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time"><span class="tkyakuzai-todo">【要確認：始業時刻】</span></span><span><span class="tkyakuzai-todo">【要確認：朝の業務】</span></span></li>
-      <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time"><span class="tkyakuzai-todo">【要確認：午前の時刻】</span></span><span><span class="tkyakuzai-todo">【要確認：午前の業務】</span></span></li>
-      <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time"><span class="tkyakuzai-todo">【要確認：昼休憩の時刻】</span></span><span><span class="tkyakuzai-todo">【要確認：昼休憩】</span></span></li>
-      <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time"><span class="tkyakuzai-todo">【要確認：午後の時刻】</span></span><span><span class="tkyakuzai-todo">【要確認：午後の業務】</span></span></li>
-      <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time"><span class="tkyakuzai-todo">【要確認：終業時刻】</span></span><span><span class="tkyakuzai-todo">【要確認：終業前の業務】</span></span></li>
-    </ol>
+    <!-- ▼ 1日の例（1枚 = 1つの例） -->
+    <div class="tkyakuzai-cases">
+      <!-- ▼ CASE 01：調剤＋病棟業務 -->
+      <article class="tkyakuzai-case tkyakuzai-case--a">
+        <p class="tkyakuzai-case__label">CASE 01</p>
+        <h3 class="tkyakuzai-case__title">調剤＋病棟業務</h3>
+        <ol class="tkyakuzai-schedule__list">
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">8:40</span><span>朝礼</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">8:50</span><span>調剤・監査</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">12:00</span><span>昼食</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">13:00</span><span>注射調剤</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">14:00</span><span>病棟業務</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">16:30</span><span>カルテ記載</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">17:30</span><span>終了</span></li>
+        </ol>
+      </article>
+
+      <!-- ▼ CASE 02：ケモ（抗がん剤治療）＋病棟業務 -->
+      <article class="tkyakuzai-case tkyakuzai-case--b">
+        <p class="tkyakuzai-case__label">CASE 02</p>
+        <h3 class="tkyakuzai-case__title">ケモ（抗がん剤治療）＋病棟業務</h3>
+        <ol class="tkyakuzai-schedule__list">
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">8:40</span><span>朝礼</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">9:00</span><span>外来化学療法室</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">12:00</span><span>昼食</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">13:00</span><span>病棟業務</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">14:00</span><span>注射調剤</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">15:00</span><span>病棟業務</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">17:30</span><span>終了</span></li>
+        </ol>
+      </article>
+
+      <!-- ▼ CASE 03：NST＋病棟業務＋外来業務 -->
+      <article class="tkyakuzai-case tkyakuzai-case--c">
+        <p class="tkyakuzai-case__label">CASE 03</p>
+        <h3 class="tkyakuzai-case__title">NST＋病棟業務＋外来業務</h3>
+        <ol class="tkyakuzai-schedule__list">
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">8:40</span><span>朝礼</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">10:30</span><span>NST（栄養サポートチーム）</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">13:00</span><span>昼食</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">14:00</span><span>病棟業務</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">15:30</span><span>外来処方監査</span></li>
+          <li class="tkyakuzai-schedule__item"><span class="tkyakuzai-schedule__time">17:30</span><span>終了</span></li>
+        </ol>
+      </article>
+    </div>
   </div>
 </section>
-<!-- ■ 05 1日の流れ ここまで ============================== -->
+<!-- ■ 07 1日の流れ ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 06 先輩の声（VOICE）
+     ■ 08 成長・教育（GROWTH）
+     「やってみたい」を大切にする風土（見学会スライド11・12）と、学びの機会・認定資格
+     ========================================================== -->
+<section class="tkyakuzai-growth tkyakuzai-section" id="tkyakuzai-growth" aria-labelledby="tkyakuzai-growth-title">
+  <div class="tkyakuzai-inner">
+
+    <!-- ▼ やってみたい、を仕事にする（文章＋写真） -->
+    <div class="tkyakuzai-story">
+      <div class="tkyakuzai-story__body">
+        <div class="tkyakuzai-head">
+          <p class="tkyakuzai-head__eyebrow">GROWTH</p>
+          <h2 class="tkyakuzai-head__title" id="tkyakuzai-growth-title"><span class="tkyakuzai-mark">「やってみたい」</span>を、<br>仕事にする。</h2>
+          <p class="tkyakuzai-head__lead">興味を持ったことに、挑戦できます。決まったことをこなすだけではなく、「やってみたい」という気持ちを大切にしています。自ら考え、動くことで、新しいことにも挑戦できます。</p>
+        </div>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド11「安全キャビネットで調製する薬剤師」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：安全キャビネットで調製する薬剤師<br>（見学会スライド11の写真）</div>
+      </div>
+    </div>
+
+    <!-- ▼ 自分で考えるから、成長できる（文章＋5つのステップ＋写真） -->
+    <div class="tkyakuzai-story tkyakuzai-story--reverse">
+      <div class="tkyakuzai-story__body tkyakuzai-stack">
+        <p class="tkyakuzai-story__label">自分で考えるから、成長できる</p>
+        <h3 class="tkyakuzai-story__title">任される、考える。<br>だから、できることが増える。</h3>
+        <p>先輩と相談しながら、実際の患者さまを通して学ぶことで、薬剤師としての力が身につきます。</p>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド12「先輩と一緒に資料を確認する様子」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：先輩と一緒に資料を確認する様子<br>（見学会スライド12の写真）</div>
+      </div>
+    </div>
+    <ol class="tkyakuzai-steps" aria-label="成長のサイクル">
+      <li>任される</li>
+      <li>考える</li>
+      <li>相談する</li>
+      <li>やってみる</li>
+      <li>成長する</li>
+    </ol>
+
+    <!-- ▼ 学びの機会と認定資格 -->
+    <h3 class="tkyakuzai-subtitle tkyakuzai-growth__subtitle">学びの機会と、認定資格。</h3>
+    <div class="tkyakuzai-split">
+      <!-- ▼ 学びの機会 -->
+      <div class="tkyakuzai-edu__list">
+        <div class="tkyakuzai-edu__item">
+          <h4 class="tkyakuzai-edu__title">薬学部の実務実習（11週間）</h4>
+          <p>独自のカリキュラムで行います。認定実務実習指導薬剤師が3名います。</p>
+          <!-- ★要確認：病院から実務実習のカリキュラム内容を受け取ったら差し替え -->
+          <p><span class="tkyakuzai-todo">【要確認：実務実習のカリキュラム内容】</span></p>
+        </div>
+        <div class="tkyakuzai-edu__item">
+          <h4 class="tkyakuzai-edu__title">インターンシップ</h4>
+          <p>薬学生のインターンシップを受け入れています。</p>
+          <!-- ★要確認：病院からインターンシップの日程・内容を受け取ったら差し替え -->
+          <p><span class="tkyakuzai-todo">【要確認：インターンシップの日程・内容・申込み方法】</span></p>
+        </div>
+        <div class="tkyakuzai-edu__item">
+          <h4 class="tkyakuzai-edu__title">新人教育</h4>
+          <!-- ★要確認：病院から新人研修の内容を受け取ったら差し替え -->
+          <p><span class="tkyakuzai-todo">【要確認：入職後の研修・指導の内容】</span></p>
+        </div>
+        <div class="tkyakuzai-edu__item">
+          <h4 class="tkyakuzai-edu__title">学会への参加・発表</h4>
+          <p>学会への参加や発表を、薬剤部として後押ししています。</p>
+          <!-- ★要確認：病院から学会参加・発表の支援内容を受け取ったら差し替え -->
+          <p><span class="tkyakuzai-todo">【要確認：学会参加・発表の支援内容（費用・出張扱いなど）】</span></p>
+        </div>
+      </div>
+
+      <!-- ▼ 認定資格の取得者数（1行 = 1資格） -->
+      <div>
+        <h4 class="tkyakuzai-certs__title">認定資格の取得者</h4>
+        <ul class="tkyakuzai-certs" aria-label="認定資格の取得者数">
+          <li class="tkyakuzai-certs__item"><span>病院薬学認定薬剤師</span><span class="tkyakuzai-certs__count">7<small>名</small></span></li>
+          <li class="tkyakuzai-certs__item"><span>研修認定薬剤師</span><span class="tkyakuzai-certs__count">2<small>名</small></span></li>
+          <li class="tkyakuzai-certs__item"><span>認定実務実習指導薬剤師</span><span class="tkyakuzai-certs__count">3<small>名</small></span></li>
+          <li class="tkyakuzai-certs__item"><span>がん薬物療法認定薬剤師</span><span class="tkyakuzai-certs__count">1<small>名</small></span></li>
+          <li class="tkyakuzai-certs__item"><span>腎臓病療養指導士</span><span class="tkyakuzai-certs__count">1<small>名</small></span></li>
+          <li class="tkyakuzai-certs__item"><span>骨粗鬆症マネージャー</span><span class="tkyakuzai-certs__count">1<small>名</small></span></li>
+        </ul>
+        <p class="tkyakuzai-note" style="margin-top:var(--tkyakuzai-sp-2)">2026年12月時点の公式サイトの情報です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ■ 08 成長・教育 ここまで ============================== -->
+
+
+<!-- ==========================================================
+     ■ 09 先輩の声（VOICE）
      ひな形と質問項目のみ。作り話は書かない。取材後に【要確認】を差し替え
      ========================================================== -->
 <section class="tkyakuzai-voice tkyakuzai-section tkyakuzai-section--peach tkyakuzai-wave" id="tkyakuzai-voice" aria-labelledby="tkyakuzai-voice-title">
@@ -400,71 +732,11 @@
     </div>
   </div>
 </section>
-<!-- ■ 06 先輩の声 ここまで ============================== -->
+<!-- ■ 09 先輩の声 ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 07 教育・資格（EDUCATION）
-     左：実務実習・インターンシップ・学会など／右：認定資格の取得者数
-     ========================================================== -->
-<section class="tkyakuzai-education tkyakuzai-section" id="tkyakuzai-education" aria-labelledby="tkyakuzai-education-title">
-  <div class="tkyakuzai-inner">
-    <!-- ▼ 見出し -->
-    <div class="tkyakuzai-head">
-      <p class="tkyakuzai-head__eyebrow">EDUCATION</p>
-      <h2 class="tkyakuzai-head__title" id="tkyakuzai-education-title">認定資格を持つ<span class="tkyakuzai-mark">薬剤師</span>がいます。</h2>
-      <p class="tkyakuzai-head__lead">薬剤部には、さまざまな認定資格を持つ薬剤師がいます。学会への参加や発表も後押ししています。</p>
-    </div>
-
-    <div class="tkyakuzai-split">
-      <!-- ▼ 学びの機会 -->
-      <div class="tkyakuzai-edu__list">
-        <div class="tkyakuzai-edu__item">
-          <h3 class="tkyakuzai-edu__title">薬学部の実務実習（11週間）</h3>
-          <p>独自のカリキュラムで行います。認定実務実習指導薬剤師が3名います。</p>
-          <!-- ★要確認：病院から実務実習のカリキュラム内容を受け取ったら差し替え -->
-          <p><span class="tkyakuzai-todo">【要確認：実務実習のカリキュラム内容】</span></p>
-        </div>
-        <div class="tkyakuzai-edu__item">
-          <h3 class="tkyakuzai-edu__title">インターンシップ</h3>
-          <p>薬学生のインターンシップを受け入れています。</p>
-          <!-- ★要確認：病院からインターンシップの日程・内容を受け取ったら差し替え -->
-          <p><span class="tkyakuzai-todo">【要確認：インターンシップの日程・内容・申込み方法】</span></p>
-        </div>
-        <div class="tkyakuzai-edu__item">
-          <h3 class="tkyakuzai-edu__title">新人教育</h3>
-          <!-- ★要確認：病院から新人研修の内容を受け取ったら差し替え -->
-          <p><span class="tkyakuzai-todo">【要確認：入職後の研修・指導の内容】</span></p>
-        </div>
-        <div class="tkyakuzai-edu__item">
-          <h3 class="tkyakuzai-edu__title">学会への参加・発表</h3>
-          <p>学会への参加や発表を、薬剤部として後押ししています。</p>
-          <!-- ★要確認：病院から学会参加・発表の支援内容を受け取ったら差し替え -->
-          <p><span class="tkyakuzai-todo">【要確認：学会参加・発表の支援内容（費用・出張扱いなど）】</span></p>
-        </div>
-      </div>
-
-      <!-- ▼ 認定資格の取得者数（1行 = 1資格） -->
-      <div>
-        <h3 class="tkyakuzai-subtitle">認定資格の取得者</h3>
-        <ul class="tkyakuzai-certs" aria-label="認定資格の取得者数">
-          <li class="tkyakuzai-certs__item"><span>病院薬学認定薬剤師</span><span class="tkyakuzai-certs__count">7<small>名</small></span></li>
-          <li class="tkyakuzai-certs__item"><span>研修認定薬剤師</span><span class="tkyakuzai-certs__count">2<small>名</small></span></li>
-          <li class="tkyakuzai-certs__item"><span>認定実務実習指導薬剤師</span><span class="tkyakuzai-certs__count">3<small>名</small></span></li>
-          <li class="tkyakuzai-certs__item"><span>がん薬物療法認定薬剤師</span><span class="tkyakuzai-certs__count">1<small>名</small></span></li>
-          <li class="tkyakuzai-certs__item"><span>腎臓病療養指導士</span><span class="tkyakuzai-certs__count">1<small>名</small></span></li>
-          <li class="tkyakuzai-certs__item"><span>骨粗鬆症マネージャー</span><span class="tkyakuzai-certs__count">1<small>名</small></span></li>
-        </ul>
-        <p class="tkyakuzai-note" style="margin-top:var(--tkyakuzai-sp-2)">2026年12月時点の公式サイトの情報です。</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ■ 07 教育・資格 ここまで ============================== -->
-
-
-<!-- ==========================================================
-     ■ 08 募集要項（RECRUIT）
+     ■ 10 募集要項（RECRUIT）
      表。すべて【要確認】から始める。1行 = 1項目（新卒／中途）。スマホではカード状になる
      ========================================================== -->
 <!-- 求人の構造化データ（JobPosting）は、募集要項が確定してから追加する -->
@@ -548,11 +820,11 @@
     </table>
   </div>
 </section>
-<!-- ■ 08 募集要項 ここまで ============================== -->
+<!-- ■ 10 募集要項 ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 09 よくある質問（FAQ）
+     ■ 11 よくある質問（FAQ）
      質問の項目だけ用意。答えは【要確認】。1つの <details> = 1つの質問
      ========================================================== -->
 <section class="tkyakuzai-faq tkyakuzai-section" id="tkyakuzai-faq" aria-labelledby="tkyakuzai-faq-title">
@@ -594,23 +866,38 @@
     </div>
   </div>
 </section>
-<!-- ■ 09 よくある質問 ここまで ============================== -->
+<!-- ■ 11 よくある質問 ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 10 見学・応募（ENTRY）
-     見学・説明会の案内と、総務課の電話・メール。応募フォームは送信先が決まるまで作らない
+     ■ 12 見学・応募（ENTRY）
+     最後のメッセージ（見学会スライド15）と、総務課の電話・メール。応募フォームは送信先が決まるまで作らない
      ========================================================== -->
 <section class="tkyakuzai-entry tkyakuzai-section tkyakuzai-section--brand tkyakuzai-wave" id="tkyakuzai-entry" aria-labelledby="tkyakuzai-entry-title">
   <div class="tkyakuzai-inner">
-    <div class="tkyakuzai-split">
-      <!-- ▼ 見出し -->
-      <div class="tkyakuzai-head">
-        <p class="tkyakuzai-head__eyebrow">ENTRY</p>
-        <h2 class="tkyakuzai-entry__title" id="tkyakuzai-entry-title">まずは、見学に来てください。</h2>
-        <p class="tkyakuzai-head__lead">職場を実際に見てから、応募を考えてみませんか。お申込み・ご質問は、総務課まで、お電話またはメールでご連絡ください。</p>
-      </div>
 
+    <!-- ▼ 最後のメッセージ（文章＋写真） -->
+    <div class="tkyakuzai-story">
+      <div class="tkyakuzai-story__body">
+        <div class="tkyakuzai-head">
+          <p class="tkyakuzai-head__eyebrow">ENTRY</p>
+          <h2 class="tkyakuzai-entry__title" id="tkyakuzai-entry-title"><span class="tkyakuzai-nowrap">あなたの</span><span class="tkyakuzai-nowrap">目指す薬剤師を、</span><br>ここで。</h2>
+          <p class="tkyakuzai-head__lead">あなたは、どんな薬剤師になりたいですか。</p>
+        </div>
+        <ul class="tkyakuzai-checks">
+          <li>患者さまに近い薬剤師になりたい。</li>
+          <li>チーム医療で活躍したい。</li>
+          <li>早くから挑戦したい。</li>
+        </ul>
+        <p class="tkyakuzai-entry__lead">まずは見学に来て、薬剤部の雰囲気を感じてください。お申込み・ご質問は、総務課まで、お電話またはメールでご連絡ください。</p>
+      </div>
+      <div class="tkyakuzai-story__media">
+        <!-- ★写真差し替え：見学会スライド15「医師と薬剤師が話し合う様子」の写真（横長 4:3） -->
+        <div class="tkyakuzai-photo">写真：医師と薬剤師が話し合う様子<br>（見学会スライド15の写真）</div>
+      </div>
+    </div>
+
+    <div class="tkyakuzai-split tkyakuzai-entry__bottom">
       <!-- ▼ 見学・説明会の情報 -->
       <!-- ★要確認：病院から見学・説明会の日程・内容・受付方法を受け取ったら差し替え -->
       <dl class="tkyakuzai-entry__info">
@@ -618,20 +905,20 @@
         <div><dt>内容</dt><dd><span class="tkyakuzai-todo">【要確認：見学・説明会の内容】</span></dd></div>
         <div><dt>申込み方法</dt><dd><span class="tkyakuzai-todo">【要確認：見学・説明会の受付方法】</span></dd></div>
       </dl>
-    </div>
 
-    <!-- ▼ お問い合わせ先（総務課） -->
-    <div class="tkyakuzai-contact">
-      <a class="tkyakuzai-contact__link" href="tel:0743-65-0372"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><small>電話（総務課）</small>0743-65-0372</span></a>
-      <a class="tkyakuzai-contact__link" href="mailto:kouseikai@takai-hp.com"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><span><small>メール</small>kouseikai@takai-hp.com</span></a>
+      <!-- ▼ お問い合わせ先（総務課） -->
+      <div class="tkyakuzai-contact">
+        <a class="tkyakuzai-contact__link" href="tel:0743-65-0372"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><small>電話（総務課）</small>0743-65-0372</span></a>
+        <a class="tkyakuzai-contact__link" href="mailto:kouseikai@takai-hp.com"><svg class="tkyakuzai-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><span><small>メール</small>kouseikai@takai-hp.com</span></a>
+      </div>
     </div>
   </div>
 </section>
-<!-- ■ 10 見学・応募 ここまで ============================== -->
+<!-- ■ 12 見学・応募 ここまで ============================== -->
 
 
 <!-- ==========================================================
-     ■ 11 アクセス（ACCESS）
+     ■ 13 アクセス（ACCESS）
      住所と地図（Googleマップ）。交通手段は病院に確認してから書く
      ========================================================== -->
 <section class="tkyakuzai-access tkyakuzai-section" id="tkyakuzai-access" aria-labelledby="tkyakuzai-access-title">
@@ -658,13 +945,13 @@
     </div>
   </div>
 </section>
-<!-- ■ 11 アクセス ここまで ============================== -->
+<!-- ■ 13 アクセス ここまで ============================== -->
 
 </main>
 
 
 <!-- ==========================================================
-     ■ 12 フッター（FOOTER）
+     ■ 14 フッター（FOOTER）
      病院名、住所、病院公式サイトへのリンク
      ========================================================== -->
 <footer class="tkyakuzai-footer">
@@ -683,7 +970,7 @@
     <p class="tkyakuzai-footer__copy">&copy; <span class="tkyakuzai-js-year">2026</span> 社会医療法人 高清会 高井病院</p>
   </div>
 </footer>
-<!-- ■ 12 フッター ここまで ============================== -->
+<!-- ■ 14 フッター ここまで ============================== -->
 
 
 <!-- ==========================================================

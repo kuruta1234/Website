@@ -153,6 +153,8 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 .tkyakuzai-site .tkyakuzai-inner { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: var(--tkyakuzai-gutter); }
 .tkyakuzai-site .tkyakuzai-stack > * + * { margin-top: var(--tkyakuzai-sp-2); }
+/* 途中で改行させないまとまり（見出しの変な位置での改行を防ぐ） */
+.tkyakuzai-site .tkyakuzai-nowrap { display: inline-block; }
 .tkyakuzai-site .tkyakuzai-note { font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); }
 
 /* マーカー風の下線 */
@@ -187,6 +189,9 @@ body:has(.tkyakuzai-site) .site-body-container.container {
   padding: var(--tkyakuzai-sp-2);
 }
 .tkyakuzai-site .tkyakuzai-photo--tall { aspect-ratio: 4 / 5; }
+.tkyakuzai-site .tkyakuzai-photo--square { aspect-ratio: 1; }
+.tkyakuzai-site :is(.tkyakuzai-section--mint, .tkyakuzai-section--peach, .tkyakuzai-section--cream) .tkyakuzai-photo { background: var(--tkyakuzai-c-paper); border: 2px dashed var(--tkyakuzai-c-line); }
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-photo { background: rgba(255, 255, 255, .1); border: 2px dashed rgba(255, 255, 255, .5); color: var(--tkyakuzai-c-paper); }
 
 /* 実写の写真（枠の形に切り抜いて表示。読み込み前はグレー） */
 .tkyakuzai-site .tkyakuzai-photo-img {
@@ -402,7 +407,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   02 数字で見る薬剤部
+   06 薬剤部のこと：数字のタイル
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-numbers__list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tkyakuzai-site .tkyakuzai-numbers__item { padding: var(--tkyakuzai-sp-3) var(--tkyakuzai-sp-2); border-radius: var(--tkyakuzai-radius); background: var(--tkyakuzai-c-paper); }
@@ -421,7 +426,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   03 仕事内容（開閉式）
+   05 仕事内容：業務をくわしく（開閉式）
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-work__list { display: grid; gap: 10px; }
 .tkyakuzai-site .tkyakuzai-job { background: var(--tkyakuzai-c-paper); border: 1px solid var(--tkyakuzai-c-line); border-radius: var(--tkyakuzai-radius); }
@@ -450,7 +455,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   04 ここにしかない仕事
+   05 仕事内容：高井病院ならではの仕事（FDG）／04 地域：薬局との連携の行
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-feature__main {
   display: grid; gap: var(--tkyakuzai-sp-3);
@@ -481,7 +486,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   05 1日の流れ（点線でつないだ時間割）
+   07 1日の流れ（点線でつないだ時間割）
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-schedule__photo { margin-top: var(--tkyakuzai-sp-4); }
 .tkyakuzai-site .tkyakuzai-schedule__list { position: relative; }
@@ -499,7 +504,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   06 先輩の声
+   09 先輩の声
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-voice__list { display: grid; gap: var(--tkyakuzai-sp-4); }
 .tkyakuzai-site .tkyakuzai-voice__item {
@@ -520,7 +525,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   07 教育・資格
+   08 成長・教育：学びの機会と認定資格
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-edu__list { display: grid; gap: var(--tkyakuzai-sp-3); }
 .tkyakuzai-site .tkyakuzai-edu__item { padding-left: var(--tkyakuzai-sp-2); border-left: 4px solid var(--tkyakuzai-c-accent); }
@@ -535,7 +540,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   08 募集要項（スマホではカード状）
+   10 募集要項（スマホではカード状）
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-table { width: 100%; border-collapse: collapse; }
 .tkyakuzai-site .tkyakuzai-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -550,7 +555,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   09 よくある質問
+   11 よくある質問
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-faq__list { display: grid; gap: 10px; }
 .tkyakuzai-site .tkyakuzai-faq__item { border-radius: var(--tkyakuzai-radius); background: var(--tkyakuzai-c-paper); border: 1px solid var(--tkyakuzai-c-line); }
@@ -577,7 +582,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   10 見学・応募
+   12 見学・応募
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-entry__title { font-size: var(--tkyakuzai-fs-xl); }
 .tkyakuzai-site .tkyakuzai-entry__info { padding: var(--tkyakuzai-sp-4) var(--tkyakuzai-sp-3); border-radius: var(--tkyakuzai-radius-l); background: var(--tkyakuzai-c-paper); color: var(--tkyakuzai-c-text); }
@@ -596,7 +601,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   11 アクセス
+   13 アクセス
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-access__address { font-style: normal; }
 .tkyakuzai-site .tkyakuzai-access__map { position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; border-radius: var(--tkyakuzai-radius-l); background: var(--tkyakuzai-c-photo); }
@@ -604,7 +609,7 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 
 
 /* =========================================================
-   12 フッター
+   14 フッター
    ========================================================= */
 .tkyakuzai-site .tkyakuzai-footer { padding-block: var(--tkyakuzai-sp-5) var(--tkyakuzai-sp-4); background: var(--tkyakuzai-c-brand); color: var(--tkyakuzai-c-paper); font-size: var(--tkyakuzai-fs-s); }
 .tkyakuzai-site .tkyakuzai-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tkyakuzai-c-paper); }
@@ -628,6 +633,188 @@ body:has(.tkyakuzai-site) .site-body-container.container {
 .tkyakuzai-site .tkyakuzai-bar__link--visit { background: var(--tkyakuzai-c-accent-text); color: var(--tkyakuzai-c-paper); }
 .tkyakuzai-site .tkyakuzai-bar__link--visit:hover { color: var(--tkyakuzai-c-paper); }
 .tkyakuzai-site .tkyakuzai-bar__link--tel { background: var(--tkyakuzai-c-mint); color: var(--tkyakuzai-c-brand-text); }
+
+
+/* =========================================================
+   E. ストーリー（文章＋写真の2カラム）
+   人との関わりを伝える 02〜04・06・08・12 で使う
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-story { display: grid; gap: var(--tkyakuzai-sp-4); align-items: center; }
+.tkyakuzai-site .tkyakuzai-story > * { min-width: 0; }
+.tkyakuzai-site .tkyakuzai-story + .tkyakuzai-story { margin-top: var(--tkyakuzai-sp-6); }
+.tkyakuzai-site .tkyakuzai-story .tkyakuzai-head { margin-bottom: 0; }
+.tkyakuzai-site .tkyakuzai-story__label {
+  justify-self: start; display: inline-block; padding: 2px 14px; border-radius: 999px;
+  background: var(--tkyakuzai-c-peach);
+  font-size: var(--tkyakuzai-fs-s); font-weight: 700; color: var(--tkyakuzai-c-accent-text);
+}
+.tkyakuzai-site .tkyakuzai-section--peach .tkyakuzai-story__label { background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-story__title { font-size: var(--tkyakuzai-fs-l); line-height: 1.5; }
+.tkyakuzai-site .tkyakuzai-story__body p:not([class]) { max-width: var(--tkyakuzai-measure); }
+
+/* 写真の後ろに、ずらした色の面（MV と同じ飾り） */
+.tkyakuzai-site .tkyakuzai-story__media { position: relative; isolation: isolate; padding: 0 12px 12px 0; }
+.tkyakuzai-site .tkyakuzai-story__media::before {
+  content: ""; position: absolute; inset: 18px 0 0 18px; z-index: -1;
+  background: var(--tkyakuzai-c-mint); border-radius: var(--tkyakuzai-radius-l);
+}
+.tkyakuzai-site :is(.tkyakuzai-section--mint, .tkyakuzai-section--peach, .tkyakuzai-section--cream) .tkyakuzai-story__media::before { background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-story__media::before { background: rgba(255, 255, 255, .12); }
+
+/* 写真2枚を、少しずらして並べる */
+.tkyakuzai-site .tkyakuzai-photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.tkyakuzai-site .tkyakuzai-photo-pair > :nth-child(2n) { margin-top: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site .tkyakuzai-photo-pair .tkyakuzai-photo { padding: 8px; font-size: var(--tkyakuzai-fs-xs); }
+
+/* 吹き出し（患者さまの言葉） */
+.tkyakuzai-site .tkyakuzai-bubble {
+  position: relative; justify-self: start; display: inline-block;
+  margin-bottom: 10px; padding: 14px 22px;
+  border: 2px solid var(--tkyakuzai-c-accent); border-radius: 24px;
+  background: var(--tkyakuzai-c-paper);
+  font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-l); font-weight: 700; line-height: 1.5;
+}
+.tkyakuzai-site .tkyakuzai-bubble::after {
+  content: ""; position: absolute; left: 36px; bottom: -10px;
+  width: 18px; height: 18px; background: var(--tkyakuzai-c-paper);
+  border-right: 2px solid var(--tkyakuzai-c-accent); border-bottom: 2px solid var(--tkyakuzai-c-accent);
+  transform: rotate(45deg);
+}
+
+/* チェックの付いたリスト */
+.tkyakuzai-site .tkyakuzai-checks { display: grid; gap: 10px; }
+.tkyakuzai-site .tkyakuzai-checks li { position: relative; min-height: 28px; padding-left: 40px; font-weight: 700; }
+.tkyakuzai-site .tkyakuzai-checks li::before {
+  content: ""; display: block; position: absolute; left: 0; top: 0;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--tkyakuzai-c-brand);
+}
+.tkyakuzai-site .tkyakuzai-checks li::after {
+  content: ""; position: absolute; left: 10px; top: 6px;
+  width: 8px; height: 13px; border: solid var(--tkyakuzai-c-paper); border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-checks li::before { background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-section--brand .tkyakuzai-checks li::after { border-color: var(--tkyakuzai-c-brand); }
+
+/* 職種のタグ */
+.tkyakuzai-site .tkyakuzai-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tkyakuzai-site .tkyakuzai-tags li {
+  padding: 4px 14px; border-radius: 999px;
+  background: var(--tkyakuzai-c-mint); color: var(--tkyakuzai-c-brand-text);
+  font-size: var(--tkyakuzai-fs-s); font-weight: 700;
+}
+
+/* 「たとえば」の囲み */
+.tkyakuzai-site .tkyakuzai-memo { padding: var(--tkyakuzai-sp-2) var(--tkyakuzai-sp-3); border-radius: var(--tkyakuzai-radius); background: var(--tkyakuzai-c-cream); }
+.tkyakuzai-site .tkyakuzai-memo__title { margin-bottom: 6px; font-family: var(--tkyakuzai-f-heading); font-weight: 700; color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-memo .tkyakuzai-list { font-size: var(--tkyakuzai-fs-s); line-height: 1.7; }
+
+
+/* =========================================================
+   04 地域とつながる
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-community .tkyakuzai-feature__rows { margin-top: var(--tkyakuzai-sp-5); }
+
+
+/* =========================================================
+   05 仕事内容：やりたいこと・薬をつくり、届ける
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-work__subtitle { margin-top: var(--tkyakuzai-sp-6); }
+.tkyakuzai-site .tkyakuzai-work__note { margin-bottom: var(--tkyakuzai-sp-3); max-width: var(--tkyakuzai-measure); }
+
+.tkyakuzai-site .tkyakuzai-wish { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tkyakuzai-site .tkyakuzai-wish__item { padding: 8px 8px 12px; border: 1px solid var(--tkyakuzai-c-line); border-radius: var(--tkyakuzai-radius); background: var(--tkyakuzai-c-paper); text-align: center; }
+.tkyakuzai-site .tkyakuzai-wish__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tkyakuzai-site .tkyakuzai-wish__item .tkyakuzai-photo { border-radius: var(--tkyakuzai-radius-s); padding: 6px; font-size: var(--tkyakuzai-fs-xs); line-height: 1.5; }
+.tkyakuzai-site .tkyakuzai-wish__label { margin-top: 10px; font-family: var(--tkyakuzai-f-heading); font-weight: 700; color: var(--tkyakuzai-c-brand-text); }
+
+.tkyakuzai-site .tkyakuzai-make { display: grid; gap: var(--tkyakuzai-sp-3); }
+.tkyakuzai-site .tkyakuzai-make__item { padding: 12px 12px var(--tkyakuzai-sp-3); border: 1px solid var(--tkyakuzai-c-line); border-radius: var(--tkyakuzai-radius-l); background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-make__item .tkyakuzai-photo { border-radius: var(--tkyakuzai-radius); }
+.tkyakuzai-site .tkyakuzai-make__title { margin: var(--tkyakuzai-sp-2) 12px 4px; font-size: var(--tkyakuzai-fs-l); color: var(--tkyakuzai-c-brand-text); }
+.tkyakuzai-site .tkyakuzai-make__item p { margin-inline: 12px; }
+
+.tkyakuzai-site .tkyakuzai-work .tkyakuzai-feature__main { margin-top: 0; }
+
+
+/* =========================================================
+   06 薬剤部のこと
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-reasons { display: grid; gap: 10px; counter-reset: tkyakuzai-reason; }
+.tkyakuzai-site .tkyakuzai-reasons li {
+  counter-increment: tkyakuzai-reason;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: var(--tkyakuzai-radius); background: var(--tkyakuzai-c-paper);
+  font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-m); font-weight: 700; line-height: 1.5;
+}
+.tkyakuzai-site .tkyakuzai-reasons li::before {
+  content: counter(tkyakuzai-reason, decimal-leading-zero);
+  font-size: var(--tkyakuzai-fs-xl); font-weight: 900; line-height: 1; color: var(--tkyakuzai-c-accent-text);
+}
+.tkyakuzai-site .tkyakuzai-about__honest { margin-top: var(--tkyakuzai-sp-3); max-width: var(--tkyakuzai-measure); }
+.tkyakuzai-site .tkyakuzai-about__honest strong { color: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-about__subtitle { margin-top: var(--tkyakuzai-sp-6); }
+.tkyakuzai-site .tkyakuzai-about__lead { margin-top: var(--tkyakuzai-sp-2); font-size: var(--tkyakuzai-fs-s); color: var(--tkyakuzai-c-text-sub); }
+.tkyakuzai-site .tkyakuzai-about__together { margin-top: var(--tkyakuzai-sp-6); padding: var(--tkyakuzai-sp-4) var(--tkyakuzai-sp-3); border-radius: var(--tkyakuzai-radius-l); background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-about__together .tkyakuzai-story__media::before { background: var(--tkyakuzai-c-peach); }
+
+/* 3つのアイコン */
+.tkyakuzai-site .tkyakuzai-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: var(--tkyakuzai-sp-1); }
+.tkyakuzai-site .tkyakuzai-points li { display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; font-size: var(--tkyakuzai-fs-s); font-weight: 700; line-height: 1.5; }
+.tkyakuzai-site .tkyakuzai-points__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--tkyakuzai-c-mint); color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-points__icon .tkyakuzai-icon { width: 32px; height: 32px; }
+
+
+/* =========================================================
+   07 1日の流れ：3つの例
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-schedule__top { align-items: center; margin-bottom: var(--tkyakuzai-sp-4); }
+.tkyakuzai-site .tkyakuzai-schedule__top .tkyakuzai-head { margin-bottom: 0; }
+.tkyakuzai-site .tkyakuzai-cases { display: grid; gap: var(--tkyakuzai-sp-3); }
+.tkyakuzai-site .tkyakuzai-case { padding: var(--tkyakuzai-sp-3); border-radius: var(--tkyakuzai-radius-l); background: var(--tkyakuzai-c-paper); }
+.tkyakuzai-site .tkyakuzai-case__label {
+  display: inline-block; padding: 2px 12px; border-radius: 999px;
+  background: var(--tkyakuzai-c-brand); color: var(--tkyakuzai-c-paper);
+  font-family: var(--tkyakuzai-f-heading); font-size: var(--tkyakuzai-fs-xs); font-weight: 700; letter-spacing: .1em;
+}
+.tkyakuzai-site .tkyakuzai-case--b .tkyakuzai-case__label { background: var(--tkyakuzai-c-accent-text); }
+.tkyakuzai-site .tkyakuzai-case--c .tkyakuzai-case__label { background: var(--tkyakuzai-c-text); }
+.tkyakuzai-site .tkyakuzai-case__title { margin: 8px 0 var(--tkyakuzai-sp-2); font-size: var(--tkyakuzai-fs-m); }
+.tkyakuzai-site .tkyakuzai-case .tkyakuzai-schedule__item { grid-template-columns: 3.4em 1fr; gap: 8px; padding-bottom: 12px; }
+.tkyakuzai-site .tkyakuzai-case .tkyakuzai-schedule__item:last-child { padding-bottom: 0; }
+.tkyakuzai-site .tkyakuzai-case--b .tkyakuzai-schedule__list::before { border-color: var(--tkyakuzai-c-brand); }
+.tkyakuzai-site .tkyakuzai-case--b .tkyakuzai-schedule__item::before { border-color: var(--tkyakuzai-c-brand); }
+
+
+/* =========================================================
+   08 成長・教育：5つのステップ
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-steps { display: grid; justify-items: center; gap: 22px; margin-top: var(--tkyakuzai-sp-5); }
+.tkyakuzai-site .tkyakuzai-steps li {
+  position: relative; display: grid; place-items: center;
+  min-width: 11em; min-height: 52px; padding: 8px 20px; border-radius: 999px;
+  background: var(--tkyakuzai-c-mint);
+  font-family: var(--tkyakuzai-f-heading); font-weight: 700; color: var(--tkyakuzai-c-brand-text);
+}
+.tkyakuzai-site .tkyakuzai-steps li:last-child { background: var(--tkyakuzai-c-accent-text); color: var(--tkyakuzai-c-paper); }
+/* 次のステップへの矢印（スマホは下向き） */
+.tkyakuzai-site .tkyakuzai-steps li:not(:last-child)::after {
+  content: ""; position: absolute; left: 50%; bottom: -16px;
+  width: 9px; height: 9px; margin-left: -5px;
+  border-right: 2px solid var(--tkyakuzai-c-accent); border-bottom: 2px solid var(--tkyakuzai-c-accent);
+  transform: rotate(45deg);
+}
+.tkyakuzai-site .tkyakuzai-growth__subtitle { margin-top: var(--tkyakuzai-sp-6); }
+.tkyakuzai-site .tkyakuzai-certs__title { font-size: var(--tkyakuzai-fs-m); margin-bottom: var(--tkyakuzai-sp-1); }
+
+
+/* =========================================================
+   12 見学・応募：最後のメッセージ
+   ========================================================= */
+.tkyakuzai-site .tkyakuzai-entry .tkyakuzai-checks { margin-top: var(--tkyakuzai-sp-3); }
+.tkyakuzai-site .tkyakuzai-entry__lead { margin-top: var(--tkyakuzai-sp-3); max-width: var(--tkyakuzai-measure); }
+.tkyakuzai-site .tkyakuzai-entry__bottom { margin-top: var(--tkyakuzai-sp-5); align-items: start; }
+.tkyakuzai-site .tkyakuzai-entry__bottom .tkyakuzai-contact { margin-top: 0; grid-template-columns: 1fr; }
 
 
 /* =========================================================
@@ -656,6 +843,23 @@ body:has(.tkyakuzai-site) .site-body-container.container {
   .tkyakuzai-site .tkyakuzai-feature__row-body { grid-column: 2; grid-row: 1 / span 2; }
 
   .tkyakuzai-site .tkyakuzai-voice__list { grid-template-columns: 1fr 1fr; }
+
+  .tkyakuzai-site .tkyakuzai-story { grid-template-columns: 1fr 1fr; gap: var(--tkyakuzai-sp-5); }
+  .tkyakuzai-site .tkyakuzai-story--reverse > .tkyakuzai-story__media { order: -1; }
+  .tkyakuzai-site .tkyakuzai-story__title { font-size: var(--tkyakuzai-fs-xl); }
+  .tkyakuzai-site .tkyakuzai-checks { grid-template-columns: 1fr 1fr; gap: 12px var(--tkyakuzai-sp-3); }
+  .tkyakuzai-site .tkyakuzai-entry .tkyakuzai-checks { grid-template-columns: 1fr; }
+  .tkyakuzai-site .tkyakuzai-wish { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tkyakuzai-site .tkyakuzai-wish__item:last-child:nth-child(odd) { grid-column: auto; }
+  .tkyakuzai-site .tkyakuzai-make { grid-template-columns: 1fr 1fr; }
+  .tkyakuzai-site .tkyakuzai-numbers__list--4 { grid-template-columns: repeat(4, 1fr); }
+  .tkyakuzai-site .tkyakuzai-about__intro { align-items: center; }
+  .tkyakuzai-site .tkyakuzai-about__together { padding: var(--tkyakuzai-sp-5); }
+
+  /* 5つのステップ：横に並べて、矢印を右向きに */
+  .tkyakuzai-site .tkyakuzai-steps { grid-template-columns: repeat(5, 1fr); gap: 28px; justify-items: stretch; }
+  .tkyakuzai-site .tkyakuzai-steps li { min-width: 0; aspect-ratio: 1; padding: 8px; border-radius: 50%; text-align: center; line-height: 1.4; }
+  .tkyakuzai-site .tkyakuzai-steps li:not(:last-child)::after { left: auto; right: -19px; top: 50%; bottom: auto; margin: -5px 0 0; transform: rotate(-45deg); }
   .tkyakuzai-site .tkyakuzai-contact { grid-template-columns: 1fr 1fr; }
 
   /* 表に戻す */
@@ -700,6 +904,9 @@ body:has(.tkyakuzai-site) .site-body-container.container {
   .tkyakuzai-site .tkyakuzai-mv__toc { display: flex; flex-wrap: wrap; }
 
   .tkyakuzai-site .tkyakuzai-feature__main { grid-template-columns: 1fr 1fr; gap: var(--tkyakuzai-sp-5); padding: var(--tkyakuzai-sp-5); align-items: center; }
+  .tkyakuzai-site .tkyakuzai-wish { grid-template-columns: repeat(5, 1fr); }
+  .tkyakuzai-site .tkyakuzai-cases { grid-template-columns: repeat(3, 1fr); }
+  .tkyakuzai-site .tkyakuzai-steps { max-width: 760px; margin-inline: auto; }
 
   .tkyakuzai-site .tkyakuzai-footer .tkyakuzai-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--tkyakuzai-sp-4); }
   .tkyakuzai-site .tkyakuzai-footer__links { margin-top: 0; justify-content: flex-end; }
